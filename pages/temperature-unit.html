@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Unit - CampusWeather</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- HAYFA MENZLI - SCRUM-13 -->
+    <!-- Temperature Unit Selection -->
+
+    <div class="app-box">
+
+        <h2>🌡️ Temperature Unit</h2>
+
+        <p>Choose your preferred temperature unit</p>
+
+        <div class="unit-options">
+
+            <button id="celsiusBtn" class="selected">
+                Celsius (°C)
+            </button>
+
+            <button id="fahrenheitBtn">
+                Fahrenheit (°F)
+            </button>
+
+        </div>
+
+        <div class="temperature-display">
+            <p>Example Temperature</p>
+            <h2 id="temperature">22 °C</h2>
+            <p id="message">Current unit: Celsius</p>
+        </div>
+
+    </div>
+
+    <a href="../index.html" class="back-link">
+        ← Retour à l'accueil
+    </a>
+
+    <script>
+
+        // HAYFA MENZLI - SCRUM-13
+        // Select Celsius or Fahrenheit
+
+        const celsiusBtn = document.getElementById("celsiusBtn");
+        const fahrenheitBtn = document.getElementById("fahrenheitBtn");
+
+        const temperature = document.getElementById("temperature");
+        const message = document.getElementById("message");
+
+        const celsiusValue = 22;
+
+        celsiusBtn.addEventListener("click", function() {
+
+            temperature.textContent = celsiusValue + " °C";
+            message.textContent = "Current unit: Celsius";
+
+            celsiusBtn.classList.add("selected");
+            fahrenheitBtn.classList.remove("selected");
+
+        });
+
+        fahrenheitBtn.addEventListener("click", function() {
+
+            const fahrenheitValue = (celsiusValue * 9 / 5) + 32;
+
+            temperature.textContent = fahrenheitValue + " °F";
+            message.textContent = "Current unit: Fahrenheit";
+
+            fahrenheitBtn.classList.add("selected");
+            celsiusBtn.classList.remove("selected");
+
+        });
+
+    </script>
+
+</body>
+</html>

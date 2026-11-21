@@ -101,3 +101,41 @@ button:hover {
     color: #fff;
     text-decoration: underline;
 }
+
+/* ==========================================
+   HAYFA MENZLI - SCRUM-13
+   Temperature Unit Selection
+   ========================================== */
+
+.unit-options {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.unit-options button {
+    border: 2px solid #2a5298;
+    background: white;
+    color: #2a5298;
+}
+
+.unit-options button.selected,
+.unit-options button:hover {
+    background: #2a5298;
+    color: white;
+}
+
+.temperature-display {
+    background: #f4f7fa;
+    color: #1e3c72;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.temperature-display h2 {
+    font-size: 2rem;
+    margin: 10px 0;
+}
