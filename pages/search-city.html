@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recherche Météo - CampusWeather</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <div class="app-box">
+        <h2>🔍 Météo par ville</h2>
+        <p>Entrez le nom d'une ville pour voir sa météo en direct</p>
+
+        <div class="search-bar">
+            <input type="text" id="cityInput" placeholder="Ex: Tunis, Paris, Lyon...">
+            <button onclick="getWeather()">Rechercher</button>
+        </div>
+
+        <div id="weatherResult"></div>
+    </div>
+
+    <a href="../index.html" class="back-link">← Retour à l'accueil</a>
+
+    <script>
+        async function getWeather() {
+            const city = document.getElementById('cityInput').value.trim();
+            const resultDiv = document.getElementById('weatherResult');
+
+            if (!city) {
+                resultDiv.innerHTML = "<p style='color:red;'>Veuillez entrer un nom de ville.</p>";
+                return;
+            }
+
+            resultDiv.innerHTML = "<p>Recherche en cours...</p>";
+
+            try {
+                // 1. Trouver les coordonnées (latitude/longitude) de la ville
+                const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr&format=json`);
+                const geoData = await geoRes.json();
+
+                if (!geoData.results || geoData.results.length === 0) {
+                    resultDiv.innerHTML = "<p style='color:red;'>Ville introuvable. Vérifiez l'orthographe.</p>";
+                    return;
+                }
+
+                const { latitude, longitude, name, country } = geoData.results[0];
+
+                // 2. Récupérer la météo actuelle avec les coordonnées
+                const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`);
+                const weatherData = await weatherRes.json();
+                const current = weatherData.current_weather;
+
+                // 3. Afficher le résultat
+                resultDiv.innerHTML = `
+                    <div style="margin-top: 20px; padding: 15px; background: #f4f7fa; border-radius: 8px;">
+                        <h3>${name}, ${country}</h3>
+                        <p style="font-size: 2rem; font-weight: bold; margin: 10px 0;">${current.temperature} °C</p>
+                        <p>💨 Vent : ${current.windspeed} km/h</p>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = "<p style='color:red;'>Erreur de connexion au service météo.</p>";
+            }
+        }
+    </script>
+
+</body>
+</html>
