@@ -140,6 +140,7 @@ button:hover {
     margin: 10px 0;
 }
 
+<<<<<<< style.css
 /* =====================================
    TASMIN - SCRUM7
    Current Weather
@@ -273,6 +274,552 @@ button:hover {
 
     .weather-details {
         gap: 25px;
+    }
+}
+
+=======
+/* ==========================================
+<<<<<<< style.css
+   MOSBAH - SCRUM-8 & SCRUM-9
+   Prévisions Horaires et sur 7 Jours (Design Amélioré)
+   ========================================== */
+
+.forecast-box {
+    background: #ffffff;
+    color: #1e293b;
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 860px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    text-align: left;
+}
+
+.forecast-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.forecast-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.forecast-header h2 {
+    color: #1e3c72;
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+.member-pill {
+    background: #e0f2fe;
+    color: #0284c7;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid #bae6fd;
+}
+
+.location-tag {
+    color: #64748b;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.date-tag {
+    color: #94a3b8;
+    font-size: 0.88rem;
+}
+
+.unit-btn-small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #1e3c72;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.unit-btn-small:hover {
+    background: #2a5298;
+    color: #ffffff;
+    border-color: #2a5298;
+    transform: translateY(-1px);
+}
+
+/* Titres de section */
+.forecast-subtitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 24px 0 12px 0;
+}
+
+.subtitle-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #1e3c72;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.slider-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.slider-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.slider-btn:hover {
+    background: #2a5298;
+    color: white;
+    border-color: #2a5298;
+}
+
+.legend-temp {
+    display: flex;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* ========================================
+   SCRUM-8 : Prévisions Horaires
+   ======================================== */
+.hourly-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.hourly-slider {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 8px 4px 16px 4px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.hourly-slider::-webkit-scrollbar {
+    height: 6px;
+}
+
+.hourly-slider::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.hourly-card {
+    min-width: 90px;
+    flex-shrink: 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+    cursor: default;
+}
+
+.hourly-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(42, 82, 152, 0.14);
+    border-color: #93c5fd;
+    background: #ffffff;
+}
+
+.hourly-card.now {
+    background: #eff6ff;
+    border: 2px solid #2a5298;
+    box-shadow: 0 4px 14px rgba(42, 82, 152, 0.2);
+}
+
+.hourly-time {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.now-badge {
+    background: #2a5298;
+    color: white;
+    font-size: 0.72rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.hourly-icon-wrap {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hourly-fa-icon {
+    font-size: 1.5rem;
+    transition: transform 0.2s;
+}
+
+.hourly-card:hover .hourly-fa-icon {
+    transform: scale(1.15);
+}
+
+.hourly-temp {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.hourly-rain {
+    font-size: 0.75rem;
+    color: #0284c7;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ========================================
+   SCRUM-9 : Prévisions sur 7 Jours
+   ======================================== */
+.daily-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.daily-row {
+    display: grid;
+    grid-template-columns: 140px 170px 1fr 120px;
+    align-items: center;
+    padding: 14px 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.daily-row:hover {
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border-color: #cbd5e1;
+    transform: translateX(3px);
+}
+
+.daily-row.daily-today {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.daily-day-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.day-name {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.98rem;
+}
+
+.sub-date {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+.daily-weather-col {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.daily-fa-icon {
+    font-size: 1.35rem;
+    width: 26px;
+    text-align: center;
+}
+
+.daily-desc {
+    font-size: 0.9rem;
+    color: #475569;
+    font-weight: 500;
+}
+
+.daily-rain-badge {
+    background: #e0f2fe;
+    color: #0284c7;
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+/* Jauge visuelle de température (Style Apple Weather) */
+.daily-bar-col {
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+}
+
+.temp-bar-bg {
+    width: 100%;
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.temp-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #38bdf8 0%, #fbbf24 60%, #f97316 100%);
+}
+
+.daily-temp-col {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: 0.95rem;
+}
+
+.temp-min {
+    color: #0284c7;
+    font-weight: 600;
+}
+
+.temp-separator {
+    color: #cbd5e1;
+    font-size: 0.8rem;
+}
+
+.temp-max {
+    color: #b45309;
+    font-weight: 700;
+}
+
+/* Loading state */
+.loading-state {
+    padding: 24px;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+    .daily-row {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 10px;
+    }
+    .daily-bar-col {
+        display: none;
+    }
+    .daily-temp-col {
+        justify-content: flex-start;
+=======
+   OUMAIMA LIMEM - SCRUM-12
+   Weather Alerts
+   ========================================== */
+
+.alerts-header {
+    margin-bottom: 25px;
+}
+
+.alerts-header p {
+    opacity: 0.9;
+    font-size: 1.05rem;
+}
+
+.alerts-container {
+    width: 100%;
+    max-width: 1000px;
+}
+
+.alerts-intro,
+.safety-section {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.alerts-intro h2,
+.alerts-section h2,
+.safety-section h2 {
+    margin-bottom: 15px;
+}
+
+.demo-notice {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    opacity: 0.8;
+    font-style: italic;
+}
+
+.alerts-section {
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+.alerts-section > h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.alerts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.alert-card {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 22px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.alert-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.alert-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.alert-icon {
+    font-size: 2rem;
+}
+
+.severity {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.severity.high {
+    background: #ffd6d6;
+    color: #9b1c1c;
+}
+
+.severity.moderate {
+    background: #ffe6b3;
+    color: #805500;
+}
+
+.alert-card h3 {
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+}
+
+.alert-card p {
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.alert-category {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.safety-item {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 18px;
+    border-radius: 10px;
+    line-height: 1.5;
+}
+
+.safety-item span {
+    display: block;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.alerts-back-link {
+    display: inline-block;
+    margin: 10px 0 25px;
+    color: white;
+    text-decoration: underline;
+}
+
+.alerts-back-link:hover {
+    opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+    .alerts-header h1 {
+        font-size: 2rem;
+    }
+
+    .alerts-intro,
+    .safety-section {
+        padding: 18px;
+
     }
 }
 
