@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prévisions Météo - CampusWeather</title>
+    <title>Prévisions Météo - CampusWeather (SCRUM-8 & SCRUM-9)</title>
     <link rel="stylesheet" href="../style.css">
+    <!-- FontAwesome pour les icônes météo vectorielles modernes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
@@ -19,25 +21,47 @@
         <!-- En-tête de la page -->
         <div class="forecast-header">
             <div>
-                <h2>⏱️ Prévisions Météorologiques</h2>
-                <p class="location-tag" id="locationTitle">📍 Campus Tunis, Tunisie</p>
+                <div class="forecast-title-row">
+                    <h2><i class="fa-solid fa-cloud-sun-rain" style="color: #2a5298;"></i> Prévisions Météorologiques</h2>
+                    <span class="member-pill"><i class="fa-solid fa-user-check"></i> Mosbah</span>
+                </div>
+                <p class="location-tag" id="locationTitle">
+                    <i class="fa-solid fa-location-dot" style="color: #ef4444;"></i>
+                    <span>Campus Tunis, Tunisie</span>
+                    <span class="date-tag" id="currentDateDisplay"></span>
+                </p>
             </div>
-            <button id="unitToggleBtn" class="unit-btn-small" title="Basculer l'unité">
-                Unité : <span id="unitDisplay">°C</span>
-            </button>
+            
+            <div class="header-actions">
+                <button id="unitToggleBtn" class="unit-btn-small" title="Changer l'unité de température">
+                    <i class="fa-solid fa-temperature-half"></i> <span id="unitDisplay">°C</span> | <span>°F</span>
+                </button>
+            </div>
         </div>
 
         <!-- ========================================
-             SCRUM-8 : PRÉVISIONS HORAIRES
+             SCRUM-8 : PRÉVISIONS HORAIRES (24H)
              ======================================== -->
         <div class="forecast-subtitle">
-            <span>🕒 Prévisions Horaires (Prochaines 24h)</span>
-            <small style="font-size: 0.8rem; color: #64748b; font-weight: normal;">Défiler horizontalement 👉</small>
+            <div class="subtitle-text">
+                <i class="fa-regular fa-clock" style="color: #2a5298;"></i>
+                <span>Prévisions Horaires (Prochaines 24h)</span>
+            </div>
+            <div class="slider-controls">
+                <button class="slider-btn" id="scrollLeftBtn" title="Défiler à gauche">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn" id="scrollRightBtn" title="Défiler à droite">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
         </div>
 
         <div class="hourly-container">
             <div class="hourly-slider" id="hourlyList">
-                <p style="padding: 15px; color: #64748b;">Chargement des prévisions horaires...</p>
+                <div class="loading-state">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Chargement des prévisions horaires...
+                </div>
             </div>
         </div>
 
@@ -45,62 +69,77 @@
              SCRUM-9 : PRÉVISIONS SUR 7 JOURS
              ======================================== -->
         <div class="forecast-subtitle">
-            <span>📅 Prévisions sur 7 Jours</span>
-            <small style="font-size: 0.8rem; color: #64748b; font-weight: normal;">Min / Max</small>
+            <div class="subtitle-text">
+                <i class="fa-regular fa-calendar-days" style="color: #2a5298;"></i>
+                <span>Prévisions sur 7 Jours</span>
+            </div>
+            <div class="legend-temp">
+                <span><i class="fa-solid fa-circle" style="color: #38bdf8; font-size: 0.6rem;"></i> Min</span>
+                <span><i class="fa-solid fa-circle" style="color: #f97316; font-size: 0.6rem;"></i> Max</span>
+            </div>
         </div>
 
         <div class="daily-list" id="dailyList">
-            <p style="padding: 15px; color: #64748b;">Chargement des prévisions sur 7 jours...</p>
+            <div class="loading-state">
+                <i class="fa-solid fa-spinner fa-spin"></i> Chargement des prévisions sur 7 jours...
+            </div>
         </div>
 
     </div>
 
-    <a href="../index.html" class="back-link">← Retour à l'accueil</a>
+    <a href="../index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Retour à l'accueil
+    </a>
 
     <!-- SCRIPT LOGIQUE METEO & FORECAST -->
     <script>
-        // État de la page
+        // État de l'application
         let currentUnit = 'C'; // 'C' ou 'F'
         let weatherDataCache = null;
 
-        // Dictionnaire des conditions météorologiques WMO
-        const weatherCodeMap = {
-            0: { desc: "Ciel dégagé", icon: "☀️" },
-            1: { desc: "Peu nuageux", icon: "🌤️" },
-            2: { desc: "Partiellement nuageux", icon: "⛅" },
-            3: { desc: "Couvert", icon: "☁️" },
-            45: { desc: "Brouillard", icon: "🌫️" },
-            48: { desc: "Brouillard givrant", icon: "🌫️" },
-            51: { desc: "Bruine légère", icon: "🌦️" },
-            53: { desc: "Bruine modérée", icon: "🌦️" },
-            55: { desc: "Bruine dense", icon: "🌧️" },
-            61: { desc: "Pluie faible", icon: "🌧️" },
-            63: { desc: "Pluie modérée", icon: "🌧️" },
-            65: { desc: "Pluie forte", icon: "🌧️" },
-            71: { desc: "Neige faible", icon: "🌨️" },
-            73: { desc: "Neige modérée", icon: "❄️" },
-            75: { desc: "Neige forte", icon: "❄️" },
-            80: { desc: "Averses de pluie", icon: "🌦️" },
-            81: { desc: "Fortes averses", icon: "🌧️" },
-            82: { desc: "Averses violentes", icon: "⛈️" },
-            95: { desc: "Orage", icon: "⚡" },
-            96: { desc: "Orage avec grêle", icon: "⛈️" },
-            99: { desc: "Fort orage", icon: "⛈️" }
+        // Dictionnaire des codes WMO avec icônes FontAwesome et couleurs adaptées jour/nuit
+        const weatherMap = {
+            0: { desc: "Ciel dégagé", dayIcon: "fa-sun", nightIcon: "fa-moon", dayColor: "#f59e0b", nightColor: "#93c5fd" },
+            1: { desc: "Peu nuageux", dayIcon: "fa-cloud-sun", nightIcon: "fa-cloud-moon", dayColor: "#fbbf24", nightColor: "#94a3b8" },
+            2: { desc: "Partiellement nuageux", dayIcon: "fa-cloud-sun", nightIcon: "fa-cloud-moon", dayColor: "#f59e0b", nightColor: "#94a3b8" },
+            3: { desc: "Couvert", dayIcon: "fa-cloud", nightIcon: "fa-cloud", dayColor: "#64748b", nightColor: "#64748b" },
+            45: { desc: "Brouillard", dayIcon: "fa-smog", nightIcon: "fa-smog", dayColor: "#94a3b8", nightColor: "#94a3b8" },
+            48: { desc: "Brouillard givrant", dayIcon: "fa-smog", nightIcon: "fa-smog", dayColor: "#94a3b8", nightColor: "#94a3b8" },
+            51: { desc: "Bruine légère", dayIcon: "fa-cloud-rain", nightIcon: "fa-cloud-rain", dayColor: "#38bdf8", nightColor: "#38bdf8" },
+            53: { desc: "Bruine modérée", dayIcon: "fa-cloud-rain", nightIcon: "fa-cloud-rain", dayColor: "#38bdf8", nightColor: "#38bdf8" },
+            55: { desc: "Bruine dense", dayIcon: "fa-cloud-showers-heavy", nightIcon: "fa-cloud-showers-heavy", dayColor: "#0284c7", nightColor: "#0284c7" },
+            61: { desc: "Pluie faible", dayIcon: "fa-cloud-rain", nightIcon: "fa-cloud-rain", dayColor: "#38bdf8", nightColor: "#38bdf8" },
+            63: { desc: "Pluie modérée", dayIcon: "fa-cloud-rain", nightIcon: "fa-cloud-rain", dayColor: "#0284c7", nightColor: "#0284c7" },
+            65: { desc: "Pluie forte", dayIcon: "fa-cloud-showers-heavy", nightIcon: "fa-cloud-showers-heavy", dayColor: "#1d4ed8", nightColor: "#1d4ed8" },
+            71: { desc: "Neige faible", dayIcon: "fa-snowflake", nightIcon: "fa-snowflake", dayColor: "#93c5fd", nightColor: "#93c5fd" },
+            73: { desc: "Neige modérée", dayIcon: "fa-snowflake", nightIcon: "fa-snowflake", dayColor: "#60a5fa", nightColor: "#60a5fa" },
+            75: { desc: "Neige forte", dayIcon: "fa-snowflake", nightIcon: "fa-snowflake", dayColor: "#3b82f6", nightColor: "#3b82f6" },
+            80: { desc: "Averses de pluie", dayIcon: "fa-cloud-sun-rain", nightIcon: "fa-cloud-moon-rain", dayColor: "#38bdf8", nightColor: "#38bdf8" },
+            81: { desc: "Fortes averses", dayIcon: "fa-cloud-showers-heavy", nightIcon: "fa-cloud-showers-heavy", dayColor: "#1d4ed8", nightColor: "#1d4ed8" },
+            82: { desc: "Averses violentes", dayIcon: "fa-cloud-showers-water", nightIcon: "fa-cloud-showers-water", dayColor: "#1e40af", nightColor: "#1e40af" },
+            95: { desc: "Orage", dayIcon: "fa-bolt", nightIcon: "fa-bolt", dayColor: "#eab308", nightColor: "#eab308" },
+            96: { desc: "Orage avec grêle", dayIcon: "fa-cloud-bolt", nightIcon: "fa-cloud-bolt", dayColor: "#eab308", nightColor: "#eab308" },
+            99: { desc: "Fort orage", dayIcon: "fa-cloud-bolt", nightIcon: "fa-cloud-bolt", dayColor: "#dc2626", nightColor: "#dc2626" }
         };
 
-        function getWeatherInfo(code) {
-            return weatherCodeMap[code] || { desc: "Variable", icon: "🌤️" };
+        function getWeatherInfo(code, isNight = false) {
+            const entry = weatherMap[code] || { desc: "Nuageux", dayIcon: "fa-cloud", nightIcon: "fa-cloud", dayColor: "#94a3b8", nightColor: "#94a3b8" };
+            return {
+                desc: entry.desc,
+                icon: isNight ? entry.nightIcon : entry.dayIcon,
+                color: isNight ? entry.nightColor : entry.dayColor
+            };
         }
 
         function formatTemp(celsius) {
             if (currentUnit === 'F') {
-                return Math.round((celsius * 9 / 5) + 32) + " °F";
+                return Math.round((celsius * 9 / 5) + 32) + "°F";
             }
-            return Math.round(celsius) + " °C";
+            return Math.round(celsius) + "°C";
         }
 
         // ==========================================
-        // 1. Récupération des données Open-Meteo
+        // 1. Récupération des données Open-Meteo API
         // ==========================================
         async function fetchForecast() {
             const lat = 36.8065; // Tunis (Campus)
@@ -109,12 +148,12 @@
 
             try {
                 const response = await fetch(apiUrl);
-                if (!response.ok) throw new Error("Erreur HTTP: " + response.status);
+                if (!response.ok) throw new Error("Erreur HTTP : " + response.status);
                 const data = await response.json();
                 weatherDataCache = data;
                 renderAll();
             } catch (err) {
-                console.warn("API indisponible, bascule sur données locales de secours :", err);
+                console.warn("API indisponible, activation du mode local de secours :", err);
                 useFallbackData();
             }
         }
@@ -136,19 +175,29 @@
 
             for (let i = startIndex; i < endIndex; i++) {
                 const dateObj = new Date(hourly.time[i]);
-                const hourStr = dateObj.getHours().toString().padStart(2, "0") + "h";
+                const hourNum = dateObj.getHours();
+                const isNight = hourNum >= 21 || hourNum < 6;
+                const hourStr = hourNum.toString().padStart(2, "0") + ":00";
                 const temp = hourly.temperature_2m[i];
                 const code = hourly.weather_code[i];
                 const rain = hourly.precipitation_probability ? hourly.precipitation_probability[i] : 0;
-                const info = getWeatherInfo(code);
+                const info = getWeatherInfo(code, isNight);
                 const isNow = i === startIndex;
 
                 html += `
                     <div class="hourly-card ${isNow ? 'now' : ''}" title="${info.desc}">
-                        <span class="hourly-time">${isNow ? 'Actuel' : hourStr}</span>
-                        <span class="hourly-icon">${info.icon}</span>
+                        <span class="hourly-time">${isNow ? '<span class="now-badge">Actuel</span>' : hourStr}</span>
+                        <div class="hourly-icon-wrap">
+                            <i class="fa-solid ${info.icon} hourly-fa-icon" style="color: ${info.color};"></i>
+                        </div>
                         <span class="hourly-temp">${formatTemp(temp)}</span>
-                        ${rain > 0 ? `<span class="hourly-rain">💧 ${rain}%</span>` : '<span class="hourly-rain" style="visibility:hidden;">-</span>'}
+                        ${rain > 0 ? `
+                            <span class="hourly-rain" title="Probabilité de pluie">
+                                <i class="fa-solid fa-droplet"></i> ${rain}%
+                            </span>
+                        ` : `
+                            <span class="hourly-rain" style="visibility: hidden;">-</span>
+                        `}
                     </div>
                 `;
             }
@@ -166,31 +215,57 @@
             const daysCount = Math.min(daily.time.length, 7);
             let html = "";
 
+            // Calcul du min et max global de la semaine pour la barre visuelle
+            const mins = daily.temperature_2m_min.slice(0, daysCount);
+            const maxs = daily.temperature_2m_max.slice(0, daysCount);
+            let globalMin = Math.min(...mins);
+            let globalMax = Math.max(...maxs);
+            if (globalMin === globalMax) globalMax += 1;
+
             for (let i = 0; i < daysCount; i++) {
                 const dateObj = new Date(daily.time[i] + "T00:00:00");
-                const dayName = i === 0 ? "Aujourd'hui" : dateObj.toLocaleDateString("fr-FR", { weekday: "long" });
+                const isToday = i === 0;
+                const dayName = isToday ? "Aujourd'hui" : dateObj.toLocaleDateString("fr-FR", { weekday: "long" });
                 const dayCapitalized = dayName.charAt(0).toUpperCase() + dayName.slice(1);
                 const dateStr = dateObj.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
 
                 const code = daily.weather_code[i];
-                const info = getWeatherInfo(code);
+                const info = getWeatherInfo(code, false);
                 const tMin = daily.temperature_2m_min[i];
                 const tMax = daily.temperature_2m_max[i];
                 const rain = daily.precipitation_probability_max ? daily.precipitation_probability_max[i] : 0;
 
+                // Position et largeur relative de la barre de température
+                const leftPct = Math.max(0, ((tMin - globalMin) / (globalMax - globalMin)) * 100);
+                const rightPct = Math.min(100, ((tMax - globalMin) / (globalMax - globalMin)) * 100);
+                const barWidth = Math.max(12, rightPct - leftPct);
+
                 html += `
-                    <div class="daily-row">
+                    <div class="daily-row ${isToday ? 'daily-today' : ''}">
                         <div class="daily-day-col">
-                            ${dayCapitalized}
+                            <span class="day-name">${dayCapitalized}</span>
                             <span class="sub-date">${dateStr}</span>
                         </div>
+                        
                         <div class="daily-weather-col">
-                            <span class="daily-icon">${info.icon}</span>
+                            <i class="fa-solid ${info.icon} daily-fa-icon" style="color: ${info.color};"></i>
                             <span class="daily-desc">${info.desc}</span>
-                            ${rain >= 20 ? `<span class="daily-rain-badge">💧 ${rain}%</span>` : ''}
+                            ${rain >= 20 ? `
+                                <span class="daily-rain-badge" title="Risque de pluie">
+                                    <i class="fa-solid fa-droplet"></i> ${rain}%
+                                </span>
+                            ` : ''}
                         </div>
+
+                        <div class="daily-bar-col">
+                            <div class="temp-bar-bg">
+                                <div class="temp-bar-fill" style="margin-left: ${leftPct}%; width: ${barWidth}%;"></div>
+                            </div>
+                        </div>
+
                         <div class="daily-temp-col">
                             <span class="temp-min" title="Température minimale">${formatTemp(tMin)}</span>
+                            <span class="temp-separator">/</span>
                             <span class="temp-max" title="Température maximale">${formatTemp(tMax)}</span>
                         </div>
                     </div>
@@ -207,14 +282,45 @@
             }
         }
 
-        // Gestion du bouton d'unité
-        document.getElementById("unitToggleBtn").addEventListener("click", () => {
-            currentUnit = currentUnit === 'C' ? 'F' : 'C';
-            document.getElementById("unitDisplay").textContent = "°" + currentUnit;
-            renderAll();
-        });
+        // ==========================================
+        // 4. Contrôles et Interactions Utilisateur
+        // ==========================================
+        function setupControls() {
+            // Défilement horaire (Boutons fléchés)
+            const slider = document.getElementById("hourlyList");
+            const leftBtn = document.getElementById("scrollLeftBtn");
+            const rightBtn = document.getElementById("scrollRightBtn");
 
-        // Données locales si hors-ligne
+            if (leftBtn && slider) {
+                leftBtn.addEventListener("click", () => {
+                    slider.scrollBy({ left: -200, behavior: "smooth" });
+                });
+            }
+            if (rightBtn && slider) {
+                rightBtn.addEventListener("click", () => {
+                    slider.scrollBy({ left: 200, behavior: "smooth" });
+                });
+            }
+
+            // Bascule unité (°C / °F - Compatible Hayfa SCRUM-13)
+            const unitBtn = document.getElementById("unitToggleBtn");
+            if (unitBtn) {
+                unitBtn.addEventListener("click", () => {
+                    currentUnit = currentUnit === 'C' ? 'F' : 'C';
+                    document.getElementById("unitDisplay").textContent = "°" + currentUnit;
+                    renderAll();
+                });
+            }
+
+            // Date du jour
+            const dateDisplay = document.getElementById("currentDateDisplay");
+            if (dateDisplay) {
+                const now = new Date();
+                dateDisplay.textContent = " • " + now.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" });
+            }
+        }
+
+        // Mode Secours local si le réseau est coupé
         function useFallbackData() {
             const now = new Date();
             const hourlyTimes = [];
@@ -225,9 +331,9 @@
             for (let i = 0; i < 30; i++) {
                 const d = new Date(now.getTime() + i * 3600000);
                 hourlyTimes.push(d.toISOString());
-                hourlyTemps.push(18 + Math.round(Math.sin(i / 2) * 5));
-                hourlyCodes.push(i % 4 === 0 ? 61 : (i % 2 === 0 ? 1 : 0));
-                hourlyRain.push(i % 4 === 0 ? 45 : 0);
+                hourlyTemps.push(17 + Math.round(Math.sin(i / 2) * 5));
+                hourlyCodes.push(i % 5 === 0 ? 61 : (i % 3 === 0 ? 2 : 0));
+                hourlyRain.push(i % 5 === 0 ? 45 : 0);
             }
 
             const dailyTimes = [];
@@ -254,8 +360,11 @@
             renderAll();
         }
 
-        // Lancement initial
-        fetchForecast();
+        // Initialisation
+        document.addEventListener("DOMContentLoaded", () => {
+            setupControls();
+            fetchForecast();
+        });
     </script>
 
 </body>
