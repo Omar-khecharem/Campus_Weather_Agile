@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusWeather - Météo actuelle</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🌤️ Météo actuelle</h1>
+        <p>Consultez les conditions météorologiques de votre ville</p>
+    </header>
+
+    <main class="current-weather-container">
+
+        <a href="../index.html" class="back-link">
+            ← Retour à l'accueil
+        </a>
+
+        <section class="weather-search">
+            <h2>Rechercher une ville</h2>
+
+            <div class="weather-search-form">
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Exemple : Tunis"
+                    aria-label="Nom de la ville"
+                >
+
+                <button id="searchButton" type="button">
+                    Rechercher
+                </button>
+            </div>
+
+            <p id="errorMessage" class="weather-error"></p>
+            <p id="loadingMessage" class="weather-loading" hidden>
+                Chargement de la météo...
+            </p>
+        </section>
+
+        <section class="current-weather-card">
+
+            <h2 id="cityName">Tunis</h2>
+
+            <div id="weatherIcon" class="weather-icon">🌤️</div>
+
+            <p id="temperature" class="weather-temperature">-- °C</p>
+
+            <p id="description" class="weather-description">
+                En attente des données météo...
+            </p>
+
+            <div class="weather-details">
+                <div>
+                    <span>💧 Humidité</span>
+                    <strong id="humidity">-- %</strong>
+                </div>
+
+                <div>
+                    <span>💨 Vent</span>
+                    <strong id="wind">-- km/h</strong>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../script.js"></script>
+</body>
+</html>

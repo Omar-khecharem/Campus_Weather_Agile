@@ -140,6 +140,144 @@ button:hover {
     margin: 10px 0;
 }
 
+<<<<<<< style.css
+/* =====================================
+   TASMIN - SCRUM7
+   Current Weather
+   ===================================== */
+
+/* Conteneur de la page météo */
+.current-weather-container {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Lien retour */
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #0F2747;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Zone de recherche */
+.weather-search {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.weather-search h2 {
+    margin-top: 0;
+    color: #0F2747;
+}
+
+.weather-search-form {
+    display: flex;
+    gap: 10px;
+}
+
+.weather-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.weather-search-form button {
+    padding: 12px 18px;
+    background: #0F2747;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.weather-search-form button:hover {
+    background: #1c416e;
+}
+
+/* Carte météo */
+.current-weather-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.current-weather-card h2 {
+    color: #0F2747;
+    font-size: 26px;
+}
+
+.weather-icon {
+    font-size: 65px;
+    margin: 15px 0;
+}
+
+.weather-temperature {
+    font-size: 42px;
+    font-weight: bold;
+    color: #0F2747;
+    margin: 10px 0;
+}
+
+.weather-description {
+    font-size: 18px;
+    color: #555;
+}
+
+.weather-details {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.weather-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.weather-details strong {
+    color: #0F2747;
+    font-size: 18px;
+}
+
+.weather-error {
+    color: #d93025;
+    margin-bottom: 0;
+}
+
+.weather-loading {
+    color: #0F2747;
+}
+
+/* Adaptation aux petits écrans */
+@media (max-width: 500px) {
+    .weather-search-form {
+        flex-direction: column;
+    }
+
+    .weather-search-form button {
+        width: 100%;
+    }
+
+    .weather-details {
+        gap: 25px;
+    }
+}
+
+=======
 /* ==========================================
 <<<<<<< style.css
    MOSBAH - SCRUM-8 & SCRUM-9
@@ -684,3 +822,4 @@ button:hover {
 
     }
 }
+
