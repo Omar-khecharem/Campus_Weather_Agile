@@ -1,106 +1,1134 @@
+
+/* =========================================
+   CAMPUSWEATHER - GLOBAL STYLES
+========================================= */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --text: #172033;
+    --muted: #718096;
+    --background: #f5f8fc;
+    --surface: #ffffff;
+    --border: #e9eef5;
+    --radius: 20px;
+}
+
+/* =========================================
+   RESET & GENERAL
+========================================= */
+
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    background: linear-gradient(135deg, #1e3c72, #2a5298);
-    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
     min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar {
+    height: 76px;
+    padding: 0 8%;
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid var(--border);
 }
 
-header {
-    text-align: center;
-    margin-bottom: 40px;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
 }
 
-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #eff6ff;
+    border-radius: 14px;
+    font-size: 24px;
 }
+
+.brand-name {
+    color: var(--text);
+}
+
+.brand-name span {
+    color: var(--primary);
+}
+
+.nav-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    max-width: 1150px;
+    margin: 55px auto 35px;
+    padding: 0 25px;
+}
+
+.hero-content {
+    background: linear-gradient(
+        120deg,
+        #172f67 0%,
+        #2563eb 65%,
+        #60a5fa 100%
+    );
+
+    border-radius: 28px;
+    padding: 55px;
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+.hero-content::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    right: -50px;
+    top: -120px;
+
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, 0.04),
+        0 0 0 75px rgba(255, 255, 255, 0.03);
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(32px, 5vw, 49px);
+    line-height: 1.15;
+    font-weight: 800;
+    max-width: 650px;
+    margin-bottom: 17px;
+    letter-spacing: -1.5px;
+    position: relative;
+}
+
+.hero h1 span {
+    color: #bfdbfe;
+}
+
+.hero p {
+    color: #dbeafe;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 540px;
+    position: relative;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 10px 25px 65px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.section-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.section-header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.feature-count {
+    color: var(--primary);
+    background: #eff6ff;
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   FEATURES GRID
+========================================= */
 
 .grid-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-    width: 100%;
-    max-width: 900px;
 }
 
+/* =========================================
+   FEATURE CARDS
+========================================= */
+
 .card {
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(10px);
-    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     padding: 25px;
-    text-align: center;
-    text-decoration: none;
-    color: white;
-    transition: transform 0.2s, background 0.2s;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-height: 195px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-6px);
+    border-color: #bfdbfe;
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.09);
 }
 
-.card h2 {
-    font-size: 1.3rem;
-    margin-bottom: 10px;
+.card-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 15px;
+    background: #eff6ff;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 25px;
+    margin-bottom: 20px;
 }
 
-/* Styles spécifiques pour les pages internes */
-.app-box {
+.card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.card-arrow {
+    position: absolute;
+    right: 23px;
+    top: 25px;
+    color: #94a3b8;
+    font-size: 19px;
+
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+.card:hover .card-arrow {
+    color: var(--primary);
+    transform: translate(3px, -3px);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.card:focus-visible,
+.brand:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    border-top: 1px solid var(--border);
     background: white;
-    color: #333;
-    padding: 30px;
-    border-radius: 12px;
-    width: 100%;
-    max-width: 500px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    padding: 25px;
     text-align: center;
+    color: var(--muted);
+    font-size: 13px;
 }
 
-.search-bar {
+.footer strong {
+    color: var(--primary);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLETS
+========================================= */
+
+@media (max-width: 850px) {
+
+    .grid-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-content {
+        padding: 40px 35px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .hero {
+        margin-top: 30px;
+    }
+
+    .hero-content {
+        padding: 35px 25px;
+        border-radius: 22px;
+    }
+
+    .main-content {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .card {
+        min-height: 175px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+
+
+
+
+
+
+/* =========================================
+   CAMPUSWEATHER - CITY SEARCH
+========================================= */
+
+:root {
+    --search-primary: #2563eb;
+    --search-dark: #172033;
+    --search-muted: #718096;
+    --search-background: #f5f8fc;
+    --search-white: #ffffff;
+    --search-border: #e9eef5;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.search-navbar {
+    height: 76px;
+    padding: 0 8%;
     display: flex;
-    gap: 10px;
-    margin: 20px 0;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid var(--search-border);
 }
 
-input {
+.search-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--search-dark);
+    text-decoration: none;
+}
+
+.search-brand-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #eff6ff;
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.brand-highlight {
+    color: var(--search-primary);
+}
+
+.nav-home {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--search-muted);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.nav-home:hover {
+    color: var(--search-primary);
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.search-main {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 55px 25px 65px;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.search-hero {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #eff6ff;
+    color: var(--search-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    margin-bottom: 22px;
+}
+
+.badge-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+.search-hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(34px, 5vw, 48px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--search-dark);
+    margin-bottom: 16px;
+}
+
+.search-hero h1 span {
+    color: var(--search-primary);
+}
+
+.search-hero p {
+    color: var(--search-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   SEARCH CARD
+========================================= */
+
+.search-section {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.search-card {
+    background: var(--search-white);
+    padding: 32px;
+    border: 1px solid var(--search-border);
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(30, 64, 175, .05);
+}
+
+.search-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.search-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    background: #eff6ff;
+    border-radius: 15px;
+    font-size: 23px;
+}
+
+.search-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--search-dark);
+    margin-bottom: 5px;
+}
+
+.search-heading p {
+    color: var(--search-muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   SEARCH FORM
+========================================= */
+
+.search-form {
+    display: flex;
+    gap: 12px;
+}
+
+.input-wrapper {
     flex: 1;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 1rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    background: #f8fafc;
+    border: 1px solid var(--search-border);
+    border-radius: 12px;
+    transition: border-color .2s, box-shadow .2s;
 }
 
-button {
-    padding: 12px 20px;
-    background-color: #2a5298;
-    color: white;
+.input-wrapper:focus-within {
+    border-color: var(--search-primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .08);
+}
+
+.input-icon {
+    font-size: 17px;
+}
+
+.input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
     border: none;
-    border-radius: 8px;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--search-dark);
+}
+
+.input-wrapper input::placeholder {
+    color: #a0aec0;
+}
+
+.clear-button {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 23px;
     cursor: pointer;
-    font-size: 1rem;
 }
 
-button:hover {
-    background-color: #1e3c72;
+.clear-button:hover {
+    color: var(--search-dark);
 }
 
-.back-link {
-    display: inline-block;
+.search-button {
+    height: 56px;
+    padding: 0 23px;
+    border: none;
+    border-radius: 12px;
+    background: var(--search-primary);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.search-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.search-button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.button-arrow {
+    font-size: 19px;
+}
+
+/* =========================================
+   SEARCH HINT
+========================================= */
+
+.search-hint {
+    margin-top: 17px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--search-muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   STATUS MESSAGES
+========================================= */
+
+.weather-status {
     margin-top: 20px;
-    color: #fff;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.weather-status.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.weather-status.loading {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.weather-status.info {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+/* =========================================
+   WEATHER RESULT
+========================================= */
+
+.weather-result {
+    max-width: 780px;
+    margin: 30px auto 0;
+}
+
+.weather-result[hidden],
+.weather-status[hidden],
+#weatherResult[hidden] {
+    display: none !important;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.result-label {
+    color: var(--search-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.result-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    color: var(--search-dark);
+    margin-top: 5px;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #16a34a;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f0fdf4;
+    padding: 8px 12px;
+    border-radius: 30px;
+}
+
+.live-indicator span {
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+/* =========================================
+   WEATHER MAIN CARD
+========================================= */
+
+.weather-main-card {
+    background: white;
+    border: 1px solid var(--search-border);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 12px 35px rgba(30, 64, 175, .05);
+}
+
+.weather-location {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.weather-location h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--search-dark);
+}
+
+.weather-location p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--search-muted);
+}
+
+.weather-date {
+    color: var(--search-muted);
+    font-size: 12px;
+    text-align: right;
+}
+
+/* =========================================
+   TEMPERATURE
+========================================= */
+
+.weather-overview {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 30px 0;
+}
+
+.weather-icon {
+    font-size: 75px;
+    line-height: 1;
+}
+
+.temperature {
+    display: flex;
+    align-items: flex-start;
+    font-family: 'Outfit', sans-serif;
+    font-size: 65px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -3px;
+    color: var(--search-dark);
+}
+
+.degree {
+    font-size: 29px;
+    margin-top: 7px;
+    letter-spacing: 0;
+}
+
+.temperature-block > p {
+    color: var(--search-muted);
+    font-size: 14px;
+    margin-top: 9px;
+}
+
+.feels-like {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border-radius: 13px;
+}
+
+.feels-like span {
+    color: var(--search-muted);
+    font-size: 12px;
+}
+
+.feels-like strong {
+    font-size: 17px;
+    color: var(--search-dark);
+}
+
+/* =========================================
+   WEATHER DETAILS
+========================================= */
+
+.weather-divider {
+    height: 1px;
+    background: var(--search-border);
+    margin: 5px 0 25px;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.detail-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #eff6ff;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.detail-item > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.detail-item span {
+    font-size: 11px;
+    color: var(--search-muted);
+}
+
+.detail-item strong {
+    font-size: 13px;
+    color: var(--search-dark);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   SOURCE
+========================================= */
+
+.weather-source {
+    margin-top: 15px;
+    text-align: right;
+    color: var(--search-muted);
+    font-size: 11px;
+}
+
+.weather-source a {
+    color: var(--search-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.weather-source a:hover {
     text-decoration: underline;
 }
+
+/* =========================================
+   INFORMATION SECTION
+========================================= */
+
+.search-info {
+    max-width: 780px;
+    margin: 35px auto 0;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 17px;
+}
+
+.info-icon {
+    font-size: 32px;
+}
+
+.search-info h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: var(--search-dark);
+}
+
+.search-info p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--search-muted);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.search-footer {
+    padding: 25px 20px;
+    text-align: center;
+    background: white;
+    border-top: 1px solid var(--search-border);
+    color: var(--search-muted);
+    font-size: 12px;
+}
+
+.search-footer strong {
+    color: var(--search-primary);
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 750px) {
+
+    .weather-details {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 22px;
+    }
+
+    .search-navbar {
+        padding: 0 25px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+
+    .search-main {
+        padding: 40px 18px 45px;
+    }
+
+    .search-hero {
+        margin-bottom: 30px;
+    }
+
+    .search-hero h1 {
+        font-size: 35px;
+    }
+
+    .search-card {
+        padding: 22px 18px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .weather-main-card {
+        padding: 22px 18px;
+    }
+
+    .weather-overview {
+        flex-wrap: wrap;
+        gap: 17px;
+    }
+
+    .weather-icon {
+        font-size: 55px;
+    }
+
+    .temperature {
+        font-size: 55px;
+    }
+
+    .feels-like {
+        width: 100%;
+        margin-left: 0;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .weather-details {
+        gap: 20px 10px;
+    }
+
+    .detail-item {
+        gap: 8px;
+    }
+
+    .detail-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .weather-location h3 {
+        font-size: 21px;
+    }
+
+    .weather-date {
+        max-width: 110px;
+        line-height: 1.6;
+    }
+
+    .search-info {
+        padding: 18px;
+        align-items: flex-start;
+    }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.search-button:focus-visible,
+.nav-home:focus-visible,
+.search-brand:focus-visible,
+.clear-button:focus-visible {
+    outline: 3px solid var(--search-primary);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ==========================================
    HAYFA MENZLI - SCRUM-13
@@ -140,7 +1168,7 @@ button:hover {
     margin: 10px 0;
 }
 
-<<<<<<< style.css
+
 /* =====================================
    TASMIN - SCRUM7
    Current Weather
@@ -277,7 +1305,7 @@ button:hover {
     }
 }
 
-=======
+
 /* ==========================================
 <<<<<<< style.css
    MOSBAH - SCRUM-8 & SCRUM-9
@@ -663,7 +1691,9 @@ button:hover {
     }
     .daily-temp-col {
         justify-content: flex-start;
-=======
+
+    }
+/*=======
    OUMAIMA LIMEM - SCRUM-12
    Weather Alerts
    ========================================== */
@@ -821,5 +1851,4 @@ button:hover {
         padding: 18px;
 
     }
-}
-
+}}
