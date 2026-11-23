@@ -299,30 +299,37 @@ button:hover {
     }
 }
 
+
 /* =====================================
-   TASMIN - SCRUM7
-   Current Weather
+   TASMIN - SCRUM-7
+   CURRENT WEATHER
    ===================================== */
 
-/* Conteneur de la page météo */
+/* Conteneur principal */
 .current-weather-container {
+    width: 100%;
     max-width: 650px;
     margin: 30px auto;
     padding: 20px;
 }
 
 /* Lien retour */
-.back-link {
+.current-weather-container .back-link {
     display: inline-block;
     margin-bottom: 20px;
-    color: #0F2747;
+    color: white;
     text-decoration: none;
     font-weight: bold;
 }
 
-/* Zone de recherche */
+.current-weather-container .back-link:hover {
+    text-decoration: underline;
+}
+
+/* Section recherche */
 .weather-search {
     background: white;
+    color: #333;
     padding: 25px;
     border-radius: 15px;
     margin-bottom: 20px;
@@ -331,9 +338,11 @@ button:hover {
 
 .weather-search h2 {
     margin-top: 0;
+    margin-bottom: 20px;
     color: #0F2747;
 }
 
+/* Formulaire de recherche */
 .weather-search-form {
     display: flex;
     gap: 10px;
@@ -346,6 +355,12 @@ button:hover {
     border: 1px solid #ccc;
     border-radius: 8px;
     font-size: 16px;
+    outline: none;
+}
+
+.weather-search-form input:focus {
+    border-color: #0F2747;
+    box-shadow: 0 0 0 2px rgba(15, 39, 71, 0.1);
 }
 
 .weather-search-form button {
@@ -355,15 +370,35 @@ button:hover {
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    transition: background 0.2s;
 }
 
 .weather-search-form button:hover {
     background: #1c416e;
 }
 
+.weather-search-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Messages */
+.weather-error {
+    color: #d93025;
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+.weather-loading {
+    color: #0F2747;
+    margin-top: 12px;
+    font-weight: 500;
+}
+
 /* Carte météo */
 .current-weather-card {
     background: white;
+    color: #333;
     padding: 30px;
     border-radius: 18px;
     text-align: center;
@@ -373,13 +408,16 @@ button:hover {
 .current-weather-card h2 {
     color: #0F2747;
     font-size: 26px;
+    margin-bottom: 10px;
 }
 
+/* Icône météo */
 .weather-icon {
     font-size: 65px;
     margin: 15px 0;
 }
 
+/* Température */
 .weather-temperature {
     font-size: 42px;
     font-weight: bold;
@@ -387,11 +425,13 @@ button:hover {
     margin: 10px 0;
 }
 
+/* Description météo */
 .weather-description {
     font-size: 18px;
     color: #555;
 }
 
+/* Détails météo */
 .weather-details {
     display: flex;
     justify-content: center;
@@ -406,22 +446,29 @@ button:hover {
     gap: 8px;
 }
 
+.weather-details span {
+    color: #555;
+}
+
 .weather-details strong {
     color: #0F2747;
     font-size: 18px;
 }
 
-.weather-error {
-    color: #d93025;
-    margin-bottom: 0;
+/* Date de mise à jour */
+.weather-date {
+    margin-top: 25px;
+    color: #777;
+    font-size: 13px;
 }
 
-.weather-loading {
-    color: #0F2747;
-}
-
-/* Adaptation aux petits écrans */
+/* Responsive design */
 @media (max-width: 500px) {
+
+    .current-weather-container {
+        padding: 12px;
+    }
+
     .weather-search-form {
         flex-direction: column;
     }
@@ -430,8 +477,19 @@ button:hover {
         width: 100%;
     }
 
+    .current-weather-card {
+        padding: 20px;
+    }
+
+    .current-weather-card h2 {
+        font-size: 22px;
+    }
+
+    .weather-temperature {
+        font-size: 36px;
+    }
+
     .weather-details {
         gap: 25px;
     }
 }
-
