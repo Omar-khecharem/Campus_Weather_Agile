@@ -4,59 +4,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CampusWeather - Accueil</title>
+
+    <meta name="description" content="CampusWeather, votre plateforme météo collaborative dédiée aux étudiants. Consultez la météo, les prévisions et les alertes.">
+    <meta name="theme-color" content="#f5f8fc">
+
+    <title>CampusWeather | Votre météo, votre campus</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <header>
-        <h1>🌤️ CampusWeather</h1>
-        <p>Application météo collaborative pour les étudiants</p>
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="index.html" class="brand" aria-label="CampusWeather - Accueil">
+            <div class="brand-icon">🌤️</div>
+            <span class="brand-name">Campus<span>Weather</span></span>
+        </a>
+
+        <div class="nav-label">
+            <span class="status-dot"></span>
+            Plateforme météo collaborative
+        </div>
     </header>
 
-    <main class="grid-container">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
 
-        <!-- Omar - SCRUM-10 -->
-        <a href="pages/search-city.html" class="card">
-            <h2>🔍 Recherche par ville</h2>
-            <p>Consulter la météo actuelle d'une ville par son nom.</p>
-        </a>
+            <div class="hero-tag">
+                <span>✦</span> Votre espace météo étudiant
+            </div>
 
-        <!-- Liens pour les autres membres de l'équipe -->
-        <a href="pages/membre2.html" class="card">
-            <h2>📅 Prévisions 5 jours</h2>
-            <p>Fonctionnalité du Membre 2</p>
-        </a>
+            <h1>
+                La météo de votre campus,
+                <span>en un seul endroit.</span>
+            </h1>
 
-        <a href="pages/membre3.html" class="card">
-            <h2>📍 Ma Position</h2>
-            <p>Fonctionnalité du Membre 3</p>
-        </a>
+            <p>
+                Retrouvez toutes les informations météorologiques
+                essentielles pour organiser vos journées, anticiper
+                les changements climatiques et profiter pleinement
+                de votre vie universitaire.
+            </p>
 
-        <a href="pages/membre4.html" class="card">
-            <h2>⭐ Villes Favorites</h2>
-            <p>Fonctionnalité du Membre 4</p>
-        </a>
+        </div>
+    </section>
 
-        <a href="pages/weather-alerts.html" class="card">
-            <h2>⚠️ Alertes Météo</h2>
-            <p>Stay informed about severe weather conditions.</p>
-        </a>
+    <!-- Main Features -->
+    <main class="main-content">
 
-        <a href="pages/membre6.html" class="card">
-            <h2>🎓 Conseils Campus</h2>
-            <p>Fonctionnalité du Membre 6</p>
-        </a>
+        <div class="section-header">
+            <div>
+                <h2>Explorer les fonctionnalités</h2>
+                <p>Tout ce dont vous avez besoin pour suivre la météo.</p>
+            </div>
 
-        <!-- =====================================
-             HAYFA MENZLI - SCRUM-13
-             Temperature Unit Selection
-             ===================================== -->
-        <a href="pages/temperature-unit.html" class="card">
-            <h2>🌡️ Temperature Unit</h2>
-            <p>Choose between Celsius and Fahrenheit.</p>
-        </a>
+            <span class="feature-count">08 fonctionnalités</span>
+        </div>
 
+<<<<<<< index.html
 
 <!-- =====================================
      TASMIN - SCRUM-7
@@ -71,9 +82,107 @@
     </p>
 </a>
 
-        
+        <div class="grid-container">
 
+
+            <!-- Omar - SCRUM-10 -->
+            <a href="pages/search-city.html" class="card">
+                <span class="card-arrow">↗</span>
+                <div class="card-icon">🔍</div>
+                <h3>Recherche par ville</h3>
+                <p>
+                    Recherchez une ville et consultez instantanément
+                    ses conditions météorologiques.
+                </p>
+            </a>
+
+            <!-- MOSBAH - SCRUM-8 & SCRUM-9 -->
+            <a href="pages/forecast.html" class="card">
+                <span class="card-arrow">↗</span>
+                <div class="card-icon">⏱️</div>
+                <h3>Prévisions météo</h3>
+                <p>
+                    Anticipez les conditions météorologiques grâce
+                    aux prévisions horaires et sur 7 jours.
+                </p>
+            </a>
+
+            <!-- MEMBRE 3 -->
+            <a href="pages/membre3.html" class="card">
+                <span class="card-arrow">↗</span>
+                <div class="card-icon">📍</div>
+                <h3>Ma position</h3>
+                <p>
+                    Accédez aux informations météorologiques
+                    correspondant à votre localisation.
+                </p>
+            </a>
+
+            <!-- MEMBRE 4 -->
+            <a href="pages/membre4.html" class="card">
+                <span class="card-arrow">↗</span>
+                <div class="card-icon">⭐</div>
+                <h3>Villes favorites</h3>
+                <p>
+                    Retrouvez rapidement vos villes préférées
+                    et suivez leur météo.
+                </p>
+            </a>
+
+            <!-- WEATHER ALERTS -->
+            <a href="pages/weather-alerts.html" class="card">
+                <span class="card-arrow">↗</span>
+                <div class="card-icon">⚠️</div>
+                <h3>Alertes météo</h3>
+                <p>
+                    Restez informé des conditions météorologiques
+                    extrêmes et des alertes importantes.
+                </p>
+            </a>
+
+            <!-- MEMBRE 6 -->
+            <a href="pages/membre6.html" class="card">
+                <span class="card-arrow">↗</span>
+                <div class="card-icon">🎓</div>
+                <h3>Conseils campus</h3>
+                <p>
+                    Découvrez des conseils pratiques pour adapter
+                    vos activités étudiantes à la météo.
+                </p>
+            </a>
+
+            <!-- HAYFA MENZLI - SCRUM-13 -->
+            <a href="pages/temperature-unit.html" class="card">
+                <span class="card-arrow">↗</span>
+                <div class="card-icon">🌡️</div>
+                <h3>Unités de température</h3>
+                <p>
+                    Personnalisez l'affichage de la température
+                    en Celsius ou en Fahrenheit.
+                </p>
+            </a>
+
+            <!-- TASNIМ - SCRUM-7 -->
+            <a href="pages/current-weather.html" class="card">
+                <span class="card-arrow">↗</span>
+                <div class="card-icon">☀️</div>
+                <h3>Météo actuelle</h3>
+                <p>
+                    Consultez la température actuelle et les conditions
+                    météo : soleil, nuages ou pluie.
+                </p>
+            </a>
+
+        </div>
     </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>
+            © 2026 <strong>CampusWeather</strong> —
+            Une météo plus accessible pour la communauté étudiante.
+        </p>
+    </footer>
 
 </body>
 </html>
