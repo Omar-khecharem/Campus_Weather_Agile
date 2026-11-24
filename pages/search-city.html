@@ -1,69 +1,253 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recherche Météo - CampusWeather</title>
+
+    <meta name="description" content="Recherchez une ville et consultez ses conditions météorologiques en direct avec CampusWeather.">
+    <meta name="theme-color" content="#f5f8fc">
+
+    <title>Recherche météo | CampusWeather</title>
+
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/search-city.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="./search-city.js" defer></script>
 </head>
+
 <body>
 
-    <div class="app-box">
-        <h2>🔍 Météo par ville</h2>
-        <p>Entrez le nom d'une ville pour voir sa météo en direct</p>
+    <!-- Navigation -->
+    <header class="search-navbar">
+        <a href="../index.html" class="search-brand">
+            <span class="search-brand-icon">🌤️</span>
+            <span>Campus<span class="brand-highlight">Weather</span></span>
+        </a>
 
-        <div class="search-bar">
-            <input type="text" id="cityInput" placeholder="Ex: Tunis, Paris, Lyon...">
-            <button onclick="getWeather()">Rechercher</button>
-        </div>
+        <a href="../index.html" class="nav-home">
+            <span>←</span> Accueil
+        </a>
+    </header>
 
-        <div id="weatherResult"></div>
-    </div>
+    <main class="search-main">
 
-    <a href="../index.html" class="back-link">← Retour à l'accueil</a>
+        <!-- Introduction -->
+        <section class="search-hero">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                DONNÉES MÉTÉO EN DIRECT
+            </div>
 
-    <script>
-        async function getWeather() {
-            const city = document.getElementById('cityInput').value.trim();
-            const resultDiv = document.getElementById('weatherResult');
+            <h1>
+                Découvrez la météo
+                <span>de votre ville.</span>
+            </h1>
 
-            if (!city) {
-                resultDiv.innerHTML = "<p style='color:red;'>Veuillez entrer un nom de ville.</p>";
-                return;
-            }
+            <p>
+                Recherchez une ville partout dans le monde et
+                consultez instantanément ses conditions
+                météorologiques actuelles.
+            </p>
+        </section>
 
-            resultDiv.innerHTML = "<p>Recherche en cours...</p>";
+        <!-- Search -->
+        <section class="search-section">
 
-            try {
-                // 1. Trouver les coordonnées (latitude/longitude) de la ville
-                const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr&format=json`);
-                const geoData = await geoRes.json();
+            <div class="search-card">
 
-                if (!geoData.results || geoData.results.length === 0) {
-                    resultDiv.innerHTML = "<p style='color:red;'>Ville introuvable. Vérifiez l'orthographe.</p>";
-                    return;
-                }
+                <div class="search-heading">
+                    <div class="search-icon">🔍</div>
 
-                const { latitude, longitude, name, country } = geoData.results[0];
-
-                // 2. Récupérer la météo actuelle avec les coordonnées
-                const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`);
-                const weatherData = await weatherRes.json();
-                const current = weatherData.current_weather;
-
-                // 3. Afficher le résultat
-                resultDiv.innerHTML = `
-                    <div style="margin-top: 20px; padding: 15px; background: #f4f7fa; border-radius: 8px;">
-                        <h3>${name}, ${country}</h3>
-                        <p style="font-size: 2rem; font-weight: bold; margin: 10px 0;">${current.temperature} °C</p>
-                        <p>💨 Vent : ${current.windspeed} km/h</p>
+                    <div>
+                        <h2>Rechercher une ville</h2>
+                        <p>Entrez le nom de la ville que vous souhaitez consulter.</p>
                     </div>
-                `;
-            } catch (error) {
-                resultDiv.innerHTML = "<p style='color:red;'>Erreur de connexion au service météo.</p>";
-            }
-        }
-    </script>
+                </div>
+
+                <form id="searchForm" class="search-form">
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">📍</span>
+
+                        <input
+                            type="text"
+                            id="cityInput"
+                            name="city"
+                            placeholder="Ex : Tunis, Paris, Londres..."
+                            autocomplete="off"
+                            aria-label="Nom de la ville"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="clearButton"
+                            class="clear-button"
+                            aria-label="Effacer la recherche"
+                            hidden
+                        >
+                            ×
+                        </button>
+                    </div>
+
+                    <button type="submit" id="searchButton" class="search-button">
+                        <span id="buttonText">Rechercher</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                </form>
+
+                <div class="search-hint">
+                    <span>💡</span>
+                    Essayez : Tunis, Sfax, Gabès, Paris ou Tokyo.
+                </div>
+
+                <!-- Status messages -->
+                <div
+                    id="weatherStatus"
+                    class="weather-status"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+            </div>
+
+        </section>
+
+        <!-- Weather Result -->
+        <section
+            id="weatherResult"
+            class="weather-result"
+            aria-label="Résultats météorologiques"
+            aria-live="polite"
+            hidden
+        >
+
+            <div class="result-header">
+                <div>
+                    <span class="result-label">RÉSULTAT DE RECHERCHE</span>
+                    <h2>Conditions actuelles</h2>
+                </div>
+
+                <span class="live-indicator">
+                    <span></span> En direct
+                </span>
+            </div>
+
+            <div class="weather-main-card">
+
+                <div class="weather-location">
+                    <div>
+                        <h3 id="cityName">--</h3>
+                        <p id="cityDetails">--</p>
+                    </div>
+
+                    <div class="weather-date" id="weatherDate">--</div>
+                </div>
+
+                <div class="weather-overview">
+
+                    <div class="weather-icon" id="weatherIcon" aria-hidden="true">
+                        ☀️
+                    </div>
+
+                    <div class="temperature-block">
+                        <div class="temperature">
+                            <span id="temperature">--</span>
+                            <span class="degree">°C</span>
+                        </div>
+
+                        <p id="weatherDescription">--</p>
+                    </div>
+
+                    <div class="feels-like">
+                        <span>Ressenti</span>
+                        <strong id="feelsLike">-- °C</strong>
+                    </div>
+
+                </div>
+
+                <div class="weather-divider"></div>
+
+                <!-- Weather details -->
+                <div class="weather-details">
+
+                    <div class="detail-item">
+                        <div class="detail-icon">💨</div>
+                        <div>
+                            <span>Vent</span>
+                            <strong id="windSpeed">-- km/h</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">🧭</div>
+                        <div>
+                            <span>Direction du vent</span>
+                            <strong id="windDirection">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">💧</div>
+                        <div>
+                            <span>Humidité</span>
+                            <strong id="humidity">-- %</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">🌧️</div>
+                        <div>
+                            <span>Précipitations</span>
+                            <strong id="precipitation">-- mm</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="weather-source">
+                Données météorologiques fournies par
+                <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+                    Open-Meteo
+                </a>.
+            </p>
+
+        </section>
+
+        <!-- Information -->
+        <section class="search-info">
+
+            <div class="info-icon">🌍</div>
+
+            <div>
+                <h3>La météo partout dans le monde</h3>
+                <p>
+                    CampusWeather vous permet de consulter les conditions
+                    météorologiques de nombreuses villes grâce aux données
+                    météorologiques d'Open-Meteo.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="search-footer">
+        <p>
+            © 2026 <strong>CampusWeather</strong> —
+            Votre météo, votre campus.
+        </p>
+    </footer>
 
 </body>
 </html>
