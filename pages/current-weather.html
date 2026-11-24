@@ -7,7 +7,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Consultez les conditions météorologiques actuelles de votre ville avec CampusWeather.">
+    <meta name="description"
+        content="Consultez les conditions météorologiques actuelles de votre ville avec CampusWeather.">
 
     <title>CampusWeather - Météo actuelle</title>
 
@@ -35,7 +36,9 @@
         </a>
 
 
+
         <!-- Recherche d'une ville -->
+
         <section class="weather-search">
 
             <h2>Rechercher une ville</h2>
@@ -49,11 +52,16 @@
                     placeholder="Exemple : Tunis"
                     aria-label="Nom de la ville"
                     autocomplete="off"
+                    maxlength="100"
                     required
                 >
 
                 <button id="searchButton" type="submit">
                     🔍 Rechercher
+                </button>
+
+                <button id="clearButton" type="button">
+                    ✖ Effacer
                 </button>
 
             </form>
@@ -76,7 +84,8 @@
 
         </section>
 
-        <!-- Affichage de la météo actuelle -->
+
+        <!-- 2. Affichage de la météo actuelle -->
         <section
             class="current-weather-card"
             aria-live="polite"
@@ -100,6 +109,12 @@
                 Recherchez une ville pour consulter sa météo actuelle.
             </p>
 
+            <p id="dayStatus" class="weather-date">
+                🌞 Période : --
+            </p>
+
+
+            <!-- 3. Informations météorologiques -->
             <div class="weather-details">
         <section class="weather-search">
             <h2>Rechercher une ville</h2>
@@ -146,6 +161,21 @@
                     <strong id="wind">-- km/h</strong>
                 </div>
 
+                <div>
+                    <span>🌡️ Ressenti thermique</span>
+                    <strong id="feelsLike">-- °C</strong>
+                </div>
+
+                <div>
+                    <span>🌧️ Précipitations</span>
+                    <strong id="precipitation">-- mm</strong>
+                </div>
+
+                <div>
+                    <span>🧭 Direction du vent</span>
+                    <strong id="windDirection">--</strong>
+                </div>
+
             </div>
 
             <p id="weatherDate" class="weather-date">
@@ -161,10 +191,10 @@
     </main>
 
 
-    <!-- ==============================
+    <!-- =====================================
          TASMIN - SCRUM-7
-         JavaScript - Current Weather
-         ============================== -->
+         JAVASCRIPT - CURRENT WEATHER
+         ===================================== -->
 
     <script>
 
@@ -172,7 +202,9 @@
 
         const weatherForm = document.getElementById("weatherForm");
         const cityInput = document.getElementById("cityInput");
+
         const searchButton = document.getElementById("searchButton");
+        const clearButton = document.getElementById("clearButton");
 
         const cityName = document.getElementById("cityName");
         const weatherIcon = document.getElementById("weatherIcon");
@@ -181,20 +213,25 @@
 
         const humidity = document.getElementById("humidity");
         const wind = document.getElementById("wind");
+        const feelsLike = document.getElementById("feelsLike");
+        const precipitation = document.getElementById("precipitation");
+        const windDirection = document.getElementById("windDirection");
+
+        const dayStatus = document.getElementById("dayStatus");
         const weatherDate = document.getElementById("weatherDate");
 
         const errorMessage = document.getElementById("errorMessage");
         const loadingMessage = document.getElementById("loadingMessage");
 
 
-        // 2. Conversion du code météo en description et icône
+        // 2. Traduction des codes météo WMO
 
         function getWeatherInfo(code, isDay) {
 
             if (code === 0) {
                 return {
                     icon: isDay ? "☀️" : "🌙",
-                    description: isDay ? "Ciel dégagé" : "Ciel dégagé"
+                    description: "Ciel dégagé"
                 };
             }
 
@@ -261,113 +298,179 @@
         }
 
 
-        // 3. Fonction principale pour récupérer la météo
+        // 3. Conversion de la direction du vent
+
+        function getWindDirection(degrees) {
+
+            if (degrees === null || degrees === undefined) {
+                return "Non disponible";
+            }
+
+            const directions = [
+                "Nord",
+                "Nord-Est",
+                "Est",
+                "Sud-Est",
+                "Sud",
+                "Sud-Ouest",
+                "Ouest",
+                "Nord-Ouest"
+            ];
+
+            const index = Math.round(degrees / 45) % 8;
+
+            return directions[index];
+        }
+
+
+        // 4. Affichage des informations météo
+
+        function displayWeather(location, current) {
+
+            const weather = getWeatherInfo(
+                current.weather_code,
+                current.is_day
+            );
+
+            // Ville
+
+            cityName.textContent =
+                `${location.name}, ${location.country}`;
+
+            // Icône et description
+
+            weatherIcon.textContent = weather.icon;
+
+            weatherIcon.setAttribute(
+                "aria-label",
+                weather.description
+            );
+
+            description.textContent =
+                weather.description;
+
+            // Température
+
+            temperature.textContent =
+                `${current.temperature_2m} °C`;
+
+            feelsLike.textContent =
+                `${current.apparent_temperature} °C`;
+
+            // Humidité et vent
+
+            humidity.textContent =
+                `${current.relative_humidity_2m} %`;
+
+            wind.textContent =
+                `${current.wind_speed_10m} km/h`;
+
+            windDirection.textContent =
+                getWindDirection(current.wind_direction_10m);
+
+            // Précipitations
+
+            precipitation.textContent =
+                `${current.precipitation} mm`;
+
+            // Jour ou nuit
+
+            dayStatus.textContent =
+                current.is_day === 1
+                    ? "☀️ Période : Jour"
+                    : "🌙 Période : Nuit";
+
+            // Date et heure de mise à jour
+
+            weatherDate.textContent =
+                "Dernière mise à jour : " +
+                new Date(current.time).toLocaleString("fr-FR", {
+                    dateStyle: "short",
+                    timeStyle: "short"
+                });
+        }
+
+
+        // 5. Récupération des données météorologiques
 
         async function getWeather(city) {
 
             errorMessage.textContent = "";
             loadingMessage.hidden = false;
+
             searchButton.disabled = true;
+            clearButton.disabled = true;
 
             try {
 
-                // Recherche des coordonnées géographiques
+                // Recherche de la ville
 
                 const geoResponse = await fetch(
                     `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr&format=json`
                 );
 
                 if (!geoResponse.ok) {
-                    throw new Error("Erreur lors de la recherche de la ville.");
+                    throw new Error(
+                        "Erreur lors de la recherche de la ville."
+                    );
                 }
 
                 const geoData = await geoResponse.json();
 
                 if (!geoData.results || geoData.results.length === 0) {
-                    throw new Error("Ville introuvable. Veuillez vérifier le nom saisi.");
+                    throw new Error(
+                        "Ville introuvable. Veuillez vérifier le nom saisi."
+                    );
                 }
 
                 const location = geoData.results[0];
 
-                const latitude = location.latitude;
-                const longitude = location.longitude;
 
-
-                // Récupération des données météo
+                // Récupération de la météo
 
                 const weatherResponse = await fetch(
-                    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,weather_code,wind_speed_10m&timezone=auto`
+                    `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m&timezone=auto`
                 );
 
                 if (!weatherResponse.ok) {
-                    throw new Error("Impossible de récupérer les données météorologiques.");
+                    throw new Error(
+                        "Impossible de récupérer les données météorologiques."
+                    );
                 }
 
                 const weatherData = await weatherResponse.json();
 
-                const current = weatherData.current;
+                if (!weatherData.current) {
+                    throw new Error(
+                        "Les données météorologiques sont indisponibles."
+                    );
+                }
 
+                // Mise à jour de la page
 
-                // Identification des conditions météo
-
-                const weather = getWeatherInfo(
-                    current.weather_code,
-                    current.is_day
-                );
-
-
-                // Mise à jour de l'interface
-
-                cityName.textContent =
-                    `${location.name}, ${location.country}`;
-
-                weatherIcon.textContent = weather.icon;
-
-                weatherIcon.setAttribute(
-                    "aria-label",
-                    weather.description
-                );
-
-                temperature.textContent =
-                    `${current.temperature_2m} °C`;
-
-                description.textContent =
-                    weather.description;
-
-                humidity.textContent =
-                    `${current.relative_humidity_2m} %`;
-
-                wind.textContent =
-                    `${current.wind_speed_10m} km/h`;
-
-
-                // Affichage de la date et de l'heure
-
-                weatherDate.textContent =
-                    "Dernière mise à jour : " +
-                    new Date(current.time).toLocaleString("fr-FR", {
-                        dateStyle: "short",
-                        timeStyle: "short"
-                    });
+                displayWeather(location, weatherData.current);
 
             }
 
             catch (error) {
 
-                errorMessage.textContent = error.message;
+                errorMessage.textContent =
+                    error.message || "Une erreur inattendue est survenue.";
 
             }
 
             finally {
 
                 loadingMessage.hidden = true;
+
                 searchButton.disabled = false;
+                clearButton.disabled = false;
 
             }
         }
 
 
-        // 4. Événement de recherche
+        // 6. Gestion du formulaire de recherche
 
         weatherForm.addEventListener("submit", function(event) {
 
@@ -382,6 +485,42 @@
             }
 
             getWeather(city);
+
+        });
+
+
+        // 7. Effacer la recherche et réinitialiser l'affichage
+
+        clearButton.addEventListener("click", function() {
+
+            cityInput.value = "";
+
+            errorMessage.textContent = "";
+            loadingMessage.hidden = true;
+
+            cityName.textContent = "Aucune ville sélectionnée";
+
+            weatherIcon.textContent = "🌤️";
+            weatherIcon.setAttribute(
+                "aria-label",
+                "Conditions météorologiques"
+            );
+
+            temperature.textContent = "-- °C";
+
+            description.textContent =
+                "Recherchez une ville pour consulter sa météo actuelle.";
+
+            humidity.textContent = "-- %";
+            wind.textContent = "-- km/h";
+            feelsLike.textContent = "-- °C";
+            precipitation.textContent = "-- mm";
+            windDirection.textContent = "--";
+
+            dayStatus.textContent = "🌞 Période : --";
+            weatherDate.textContent = "Dernière mise à jour : --";
+
+            cityInput.focus();
 
         });
 
