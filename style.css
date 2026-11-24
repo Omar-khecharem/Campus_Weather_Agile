@@ -1135,6 +1135,27 @@ a {
    Temperature Unit Selection
    ========================================== */
 
+.unit-page {
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.unit-card {
+    background: #ffffff;
+    color: #1e293b;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+}
+
+.unit-card > h2 {
+    color: #1e3c72;
+    margin-bottom: 10px;
+}
+
 .unit-options {
     display: flex;
     justify-content: center;
@@ -1147,12 +1168,32 @@ a {
     border: 2px solid #2a5298;
     background: white;
     color: #2a5298;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.unit-options button:hover {
+    background: #e8efff;
 }
 
 .unit-options button.selected,
-.unit-options button:hover {
+.unit-options button.selected:hover {
     background: #2a5298;
     color: white;
+}
+
+.unit-options button.selected::before {
+    content: "✓ ";
+}
+
+.unit-options button:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
 }
 
 .temperature-display {
@@ -1166,6 +1207,22 @@ a {
 .temperature-display h2 {
     font-size: 2rem;
     margin: 10px 0;
+}
+
+.unit-hint {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* Bascule °C | °F de la page Prévisions : unité active mise en évidence */
+.unit-btn-small .unit-active {
+    font-weight: 800;
+    text-decoration: underline;
+}
+
+.unit-btn-small .unit-inactive {
+    opacity: 0.6;
 }
 
 

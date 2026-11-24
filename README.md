@@ -35,6 +35,16 @@ Application web collaborative de prévisions météorologiques conçue pour les 
 
 ---
 
+## 🌡️ Détails de la tâche de Hayfa (SCRUM-13)
+
+- Choix de l'unité **Celsius (°C)** ou **Fahrenheit (°F)** sur `pages/temperature-unit.html`.
+- Préférence sauvegardée dans `localStorage` (clé `campusweather.temperatureUnit`), **Celsius par défaut**.
+- Module partagé `pages/temperature-unit.js` (`CampusTemperature`) : lecture/sauvegarde de l'unité, conversion et formatage.
+- Appliqué à : météo actuelle, recherche par ville, prévisions horaires, prévisions sur 7 jours et résumé quotidien.
+- Les valeurs de l'API restent en Celsius ; la conversion `°F = (°C × 9/5) + 32` est faite uniquement à l'affichage.
+
+---
+
 ## 🛠️ Technologies utilisées
 - **HTML5** : Structure sémantique et accessible
 - **CSS3** : Design responsive moderne avec cartes interactives
