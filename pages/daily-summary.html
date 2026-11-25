@@ -179,6 +179,7 @@
             };
 
             const [description, icon] = weatherCodes[today.code] || ["Nuageux", "☁️"];
+            const tips = getTips(today);
 
             document.getElementById("summaryContent").innerHTML = `
                 <div class="summary-main">
@@ -194,10 +195,25 @@
                     <div class="summary-item"><span>🔆 Indice UV</span><strong>${today.uv}</strong></div>
                 </div>
 
+                <div class="summary-tips">
+                    <h3>🎓 Avant d'aller en cours</h3>
+                    <ul>${tips.map(tip => "<li>" + tip + "</li>").join("")}</ul>
+                </div>
             `;
         }
 
-        // Étape suivante (SCRUM-22, jour 3) : conseils pour l'étudiant
+        // 4. Conseils simples pour l'étudiant selon la météo
+        function getTips(today) {
+            const tips = [];
+            if (today.rain >= 50) tips.push("☂️ Prends un parapluie, la pluie est probable.");
+            else if (today.rain >= 20) tips.push("🌦️ Un peu de pluie possible, garde une veste imperméable.");
+            if (today.min <= 10) tips.push("🧥 Il fait froid le matin, couvre-toi bien.");
+            if (today.max >= 30) tips.push("💧 Forte chaleur : pense à boire de l'eau.");
+            if (today.wind >= 40) tips.push("💨 Vent fort : attention en te déplaçant.");
+            if (today.uv >= 6) tips.push("🧴 UV élevés : crème solaire et casquette.");
+            if (tips.length === 0) tips.push("😊 Belle journée, rien de spécial à prévoir !");
+            return tips;
+        }
 
         loadDailySummary();
     </script>

@@ -13,7 +13,7 @@ Application web collaborative de prévisions météorologiques conçue pour les 
 | **Mosbah** | SCRUM-8 | Prévisions météo horaires (24h) | ✅ Terminé |
 | **Mosbah** | SCRUM-9 | Prévisions météo sur 7 jours | ✅ Terminé |
 | **Tesnim** | SCRUM-7 | Météo actuelle (ciel, température, icône) | ⏳ En cours |
-| **Iyed** | SCRUM-22 | Résumé quotidien essentiel | ⏳ En cours |
+| **Iyed** | SCRUM-22 | Résumé quotidien essentiel | ✅ Terminé |
 | **Oumaima** | SCRUM-12 | Alertes météo importantes | ⏳ En cours |
 
 ---
@@ -48,3 +48,4 @@ Application web collaborative de prévisions météorologiques conçue pour les 
    - **Recherche par ville** (`pages/search-city.html`)
    - **Prévisions Horaires & 7 Jours** (`pages/forecast.html`)
    - **Temperature Unit** (`pages/temperature-unit.html`)
+   - **Résumé du jour** (`pages/daily-summary.html`)
