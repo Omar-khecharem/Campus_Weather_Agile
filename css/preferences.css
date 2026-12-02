@@ -1,0 +1,54 @@
+/* Page Préférences — unités et sauvegarde des données */
+
+.unit-page {
+    max-width: 760px;
+}
+
+.preferences-card {
+    text-align: left;
+}
+
+.preferences-card h2 {
+    margin-bottom: 8px;
+}
+
+.preferences-card > p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.preferences-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.preferences-actions .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.preferences-actions input[type="file"] {
+    display: none;
+}
+
+#dataStatus.is-error {
+    color: #b91c1c;
+}
+
+@media (max-width: 560px) {
+    .unit-page {
+        padding: 0 14px;
+    }
+
+    .preferences-actions {
+        flex-direction: column;
+    }
+
+    .preferences-actions .button {
+        width: 100%;
+    }
+}
