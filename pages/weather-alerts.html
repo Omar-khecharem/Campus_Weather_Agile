@@ -1,273 +1,140 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CampusWeather severe weather alerts and safety information.">
-    <title>Weather Alerts - CampusWeather</title>
+    <meta name="description" content="Alertes météo CampusWeather : orages, fortes pluies, chaleur, vent et UV à surveiller sur les 7 prochains jours.">
+    <title>Alertes météo | CampusWeather</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="stylesheet" href="../css/alerts.css">
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
-    <nav class="navbar">
-        <a href="../index.html" class="brand">
-            <span class="brand-icon">🌤️</span>
-            <span class="brand-name">Campus<span>Weather</span></span>
-        </a>
-
-        <div class="nav-label">
-            <span class="status-dot"></span>
-            Weather information center
-        </div>
-    </nav>
-
-    <!-- HERO -->
-    <section class="hero">
-        <div class="hero-content alerts-hero">
-            <span class="hero-tag">⚠️ WEATHER INFORMATION</span>
-            <h1>Stay safe with <span>Weather Alerts</span></h1>
-            <p>
-                Stay informed about severe weather conditions and get
-                useful safety recommendations to protect yourself.
-            </p>
-        </div>
-    </section>
+    <div id="site-header"></div>
 
     <main class="main-content alerts-main">
 
-        <!-- INTRODUCTION -->
         <section class="alerts-intro">
-            <div class="alerts-intro-icon">🌦️</div>
+            <div class="alerts-intro-icon" aria-hidden="true">🌦️</div>
             <div>
-                <h2>Weather Alert Center</h2>
+                <h1>Centre d'alertes météo</h1>
                 <p>
-                    Check weather warnings, understand their severity
-                    and prepare for changing weather conditions.
+                    Consultez les conditions à surveiller sur les 7 prochains jours
+                    et préparez-vous à adapter vos déplacements sur le campus.
                 </p>
                 <p class="demo-notice">
-                    These alerts are illustrative examples for demonstration purposes.
+                    Ces alertes sont générées automatiquement à partir des prévisions Open-Meteo.
+                    Elles sont indicatives et ne remplacent pas les consignes officielles.
                 </p>
             </div>
         </section>
 
-        <!-- SUMMARY -->
-        <section class="alert-summary" aria-label="Alert summary">
+        <section class="alert-summary" aria-label="Résumé des alertes">
             <div class="summary-card">
-                <span class="summary-icon">🔔</span>
+                <span class="summary-icon" aria-hidden="true">🔔</span>
                 <div>
-                    <strong id="totalCount">3</strong>
-                    <span>Total alerts</span>
+                    <strong id="totalCount">0</strong>
+                    <span>Alertes au total</span>
                 </div>
             </div>
 
             <div class="summary-card summary-active">
-                <span class="summary-icon">🚨</span>
+                <span class="summary-icon" aria-hidden="true">🚨</span>
                 <div>
-                    <strong id="activeCount">1</strong>
-                    <span>Active</span>
+                    <strong id="activeCount">0</strong>
+                    <span>Aujourd'hui</span>
                 </div>
             </div>
 
             <div class="summary-card summary-upcoming">
-                <span class="summary-icon">⏳</span>
+                <span class="summary-icon" aria-hidden="true">⏳</span>
                 <div>
-                    <strong id="upcomingCount">1</strong>
-                    <span>Upcoming</span>
+                    <strong id="upcomingCount">0</strong>
+                    <span>À venir</span>
                 </div>
             </div>
         </section>
 
-        <!-- ALERTS -->
-        <section class="alerts-section">
+        <section class="notify-section" aria-label="Notifications navigateur">
+            <div>
+                <h2>🔔 Notifications navigateur</h2>
+                <p>Recevez une notification lorsqu'une alerte est active aujourd'hui.</p>
+            </div>
+            <button type="button" id="notifyButton" class="button button--primary button--small">
+                Activer les notifications
+            </button>
+            <p id="notifyStatus" class="notify-status" role="status" aria-live="polite"></p>
+        </section>
 
+        <section class="alerts-section">
             <div class="section-header">
                 <div>
-                    <h2>Weather Notifications</h2>
-                    <p>Browse warnings by their current status.</p>
+                    <h2>Notifications météo</h2>
+                    <p>Filtrez les alertes selon leur échéance.</p>
                 </div>
-                <span class="feature-count">3 notifications</span>
+                <span class="feature-count" id="alertCountLabel">0 alerte</span>
             </div>
 
-            <!-- FILTERS -->
-            <div class="alert-filters" role="group" aria-label="Filter alerts">
-                <button class="filter-btn active" data-filter="all" aria-pressed="true">
-                    All
-                </button>
-                <button class="filter-btn" data-filter="active" aria-pressed="false">
-                    Active
-                </button>
-                <button class="filter-btn" data-filter="upcoming" aria-pressed="false">
-                    Upcoming
-                </button>
-                <button class="filter-btn" data-filter="expired" aria-pressed="false">
-                    Expired
-                </button>
+            <div class="alert-filters" role="group" aria-label="Filtrer les alertes">
+                <button class="filter-btn active" data-filter="all" aria-pressed="true">Toutes</button>
+                <button class="filter-btn" data-filter="active" aria-pressed="false">Aujourd'hui</button>
+                <button class="filter-btn" data-filter="upcoming" aria-pressed="false">À venir</button>
             </div>
 
             <div class="alerts-grid" id="alertsGrid">
-
-                <!-- ACTIVE ALERT -->
-                <article class="alert-card" data-status="active">
-                    <div class="alert-top">
-                        <span class="alert-icon">⛈️</span>
-                        <span class="alert-status active">Active</span>
-                    </div>
-
-                    <span class="severity high">High severity</span>
-
-                    <h3>Thunderstorm Warning</h3>
-                    <p class="alert-description">
-                        Thunderstorms may bring strong winds and lightning.
-                        Avoid outdoor activities and seek shelter.
-                    </p>
-
-                    <div class="alert-details">
-                        <p><span>📍</span> Campus Area</p>
-                        <p><span>🕒</span> 14:00 – 17:00</p>
-                    </div>
-
-                    <div class="alert-category">Storm</div>
-                </article>
-
-                <!-- UPCOMING ALERT -->
-                <article class="alert-card" data-status="upcoming">
-                    <div class="alert-top">
-                        <span class="alert-icon">🌧️</span>
-                        <span class="alert-status upcoming">Upcoming</span>
-                    </div>
-
-                    <span class="severity moderate">Moderate severity</span>
-
-                    <h3>Heavy Rain Warning</h3>
-                    <p class="alert-description">
-                        Heavy rainfall may cause slippery roads and localized
-                        flooding. Be careful when travelling.
-                    </p>
-
-                    <div class="alert-details">
-                        <p><span>📍</span> Campus Area</p>
-                        <p><span>🕒</span> Tomorrow, 08:00 – 12:00</p>
-                    </div>
-
-                    <div class="alert-category">Heavy Rain</div>
-                </article>
-
-                <!-- EXPIRED ALERT -->
-                <article class="alert-card" data-status="expired">
-                    <div class="alert-top">
-                        <span class="alert-icon">🌡️</span>
-                        <span class="alert-status expired">Expired</span>
-                    </div>
-
-                    <span class="severity high">High severity</span>
-
-                    <h3>Extreme Heat Warning</h3>
-                    <p class="alert-description">
-                        Very high temperatures may cause dehydration.
-                        Drink water and avoid prolonged sun exposure.
-                    </p>
-
-                    <div class="alert-details">
-                        <p><span>📍</span> Campus Area</p>
-                        <p><span>🕒</span> Previous day</p>
-                    </div>
-
-                    <div class="alert-category">Extreme Temperature</div>
-                </article>
-
+                <p class="empty-state">Chargement des alertes...</p>
             </div>
 
-            <!-- EMPTY STATE -->
             <div class="alerts-empty" id="emptyState" hidden>
-                <span>🔎</span>
-                <h3>No alerts found</h3>
-                <p>There are no notifications with this status.</p>
+                <span aria-hidden="true">🔎</span>
+                <h3>Aucune alerte trouvée</h3>
+                <p>Aucune alerte ne correspond à ce filtre.</p>
             </div>
-
         </section>
 
-        <!-- SAFETY TIPS -->
         <section class="safety-section">
             <div class="section-header">
                 <div>
-                    <h2>🛡️ Safety Tips</h2>
-                    <p>Simple actions can make a difference.</p>
+                    <h2>🛡️ Conseils de sécurité</h2>
+                    <p>Quelques réflexes simples peuvent faire la différence.</p>
                 </div>
             </div>
 
             <div class="safety-grid">
                 <article class="safety-item">
-                    <span>⚡</span>
-                    <h3>During storms</h3>
-                    <p>Avoid open areas, tall trees and exposed places.</p>
+                    <span aria-hidden="true">⚡</span>
+                    <h3>Pendant un orage</h3>
+                    <p>Évitez les zones dégagées, les grands arbres et les endroits exposés.</p>
                 </article>
-
                 <article class="safety-item">
-                    <span>☔</span>
-                    <h3>During heavy rain</h3>
-                    <p>Check your route and avoid flooded roads.</p>
+                    <span aria-hidden="true">☔</span>
+                    <h3>Pendant de fortes pluies</h3>
+                    <p>Vérifiez votre itinéraire et évitez les routes inondées.</p>
                 </article>
-
                 <article class="safety-item">
-                    <span>💧</span>
-                    <h3>During extreme heat</h3>
-                    <p>Stay hydrated and avoid prolonged sun exposure.</p>
+                    <span aria-hidden="true">💧</span>
+                    <h3>Pendant une forte chaleur</h3>
+                    <p>Hydratez-vous et évitez une exposition prolongée au soleil.</p>
                 </article>
             </div>
         </section>
 
-        <a href="../index.html" class="alerts-back-link">
-            ← Back to Home
-        </a>
+        <a href="../index.html" class="back-link">← Retour au tableau de bord</a>
 
     </main>
 
-    <footer class="footer">
-        <p>© 2026 <strong>CampusWeather</strong>. Stay informed, stay safe.</p>
-    </footer>
+    <div id="site-footer"></div>
 
-    <script>
-        const filterButtons = document.querySelectorAll(".filter-btn");
-        const alertCards = document.querySelectorAll(".alert-card");
-        const emptyState = document.getElementById("emptyState");
-
-        function filterAlerts(status) {
-            let visibleCount = 0;
-
-            alertCards.forEach(card => {
-                const matches = status === "all" ||
-                    card.dataset.status === status;
-
-                card.hidden = !matches;
-
-                if (matches) visibleCount++;
-            });
-
-            emptyState.hidden = visibleCount !== 0;
-        }
-
-        filterButtons.forEach(button => {
-            button.addEventListener("click", () => {
-                filterButtons.forEach(item => {
-                    item.classList.remove("active");
-                    item.setAttribute("aria-pressed", "false");
-                });
-
-                button.classList.add("active");
-                button.setAttribute("aria-pressed", "true");
-
-                filterAlerts(button.dataset.filter);
-            });
-        });
-    </script>
+    <script src="../js/weather-core.js"></script>
+    <script src="../js/temperature.js"></script>
+    <script src="../js/layout.js"></script>
+    <script src="./weather-alerts.js"></script>
 
 </body>
 </html>
