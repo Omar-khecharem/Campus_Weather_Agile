@@ -1,0 +1,190 @@
+/* Page Prévisions — pleine largeur et lisibilité renforcée */
+
+.forecast-box {
+    width: 100%;
+    max-width: 1560px;
+    margin: 24px auto;
+    padding: clamp(20px, 3vw, 40px);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+    box-shadow: var(--shadow-md);
+    text-align: left;
+}
+
+.forecast-header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+}
+
+.forecast-title-row h1 {
+    font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+    letter-spacing: -1px;
+}
+
+.location-tag {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.forecast-subtitle {
+    margin: 28px 0 14px;
+}
+
+.subtitle-text {
+    font-size: 1.05rem;
+}
+
+.hourly-slider {
+    gap: 14px;
+    padding: 10px 4px 20px;
+}
+
+.hourly-card {
+    min-width: 104px;
+    border-radius: 16px;
+    padding: 16px 12px;
+}
+
+.hourly-emoji {
+    font-size: 1.85rem;
+}
+
+.daily-list {
+    gap: 12px;
+}
+
+.daily-row {
+    grid-template-columns: minmax(120px, 0.9fr) minmax(170px, 1.1fr) minmax(220px, 2fr) minmax(120px, 0.8fr);
+    padding: 16px 22px;
+    border-radius: 16px;
+}
+
+.daily-emoji {
+    font-size: 1.7rem;
+}
+
+.trend-card {
+    margin: 0 0 8px;
+    padding: 18px 18px 8px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.trend-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 180px;
+}
+
+.trend-chart text {
+    font-family: "DM Sans", sans-serif;
+    fill: #64748b;
+    font-size: 12px;
+}
+
+.trend-chart .trend-line {
+    fill: none;
+    stroke: #2563eb;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.trend-chart .trend-area {
+    fill: url(#trendGradient);
+    opacity: 0.35;
+}
+
+.trend-chart .trend-point {
+    fill: #ffffff;
+    stroke: #2563eb;
+    stroke-width: 2.5;
+}
+
+.trend-chart .trend-point.is-now {
+    fill: #2563eb;
+    stroke: #ffffff;
+    stroke-width: 3;
+}
+
+.trend-chart .trend-grid {
+    stroke: #e2e8f0;
+    stroke-width: 1;
+    stroke-dasharray: 4 6;
+}
+
+.trend-chart .trend-axis-label {
+    font-size: 11px;
+    fill: #94a3b8;
+}
+
+@media (max-width: 560px) {
+    .trend-card {
+        padding: 10px 8px 4px;
+    }
+
+    .trend-chart {
+        min-height: 140px;
+    }
+}
+
+@media (max-width: 900px) {
+    .forecast-box {
+        margin: 16px auto;
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .daily-row {
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+    }
+
+    .daily-weather-col {
+        grid-column: 1;
+    }
+
+    .daily-bar-col {
+        grid-column: 1 / -1;
+        order: 4;
+    }
+
+    .daily-temp-col {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 560px) {
+    .forecast-box {
+        padding: 14px;
+    }
+
+    .hourly-card {
+        min-width: 92px;
+    }
+
+    .daily-row {
+        grid-template-columns: 1fr;
+    }
+
+    .daily-temp-col {
+        grid-row: auto;
+        justify-content: flex-start;
+    }
+}
