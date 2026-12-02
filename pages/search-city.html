@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,28 +10,23 @@
     <title>Recherche météo | CampusWeather</title>
 
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../css/search-city.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="stylesheet" href="../css/search.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <script src="../js/weather-core.js" defer></script>
+    <script src="../js/temperature.js" defer></script>
+    <script src="../js/layout.js" defer></script>
+    <script src="../js/favorites.js" defer></script>
     <script src="./search-city.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <header class="search-navbar">
-        <a href="../index.html" class="search-brand">
-            <span class="search-brand-icon">🌤️</span>
-            <span>Campus<span class="brand-highlight">Weather</span></span>
-        </a>
-
-        <a href="../index.html" class="nav-home">
-            <span>←</span> Accueil
-        </a>
-    </header>
+    <div id="site-header"></div>
 
     <main class="search-main">
 
@@ -107,6 +101,14 @@
                     Essayez : Tunis, Sfax, Gabès, Paris ou Tokyo.
                 </div>
 
+                <div class="recent-searches" id="recentSearches" hidden>
+                    <div class="recent-searches__header">
+                        <span>🕘 Recherches récentes</span>
+                        <button type="button" id="clearRecentSearches">Effacer</button>
+                    </div>
+                    <div class="recent-searches__list" id="recentSearchesList"></div>
+                </div>
+
                 <!-- Status messages -->
                 <div
                     id="weatherStatus"
@@ -135,9 +137,14 @@
                     <h2>Conditions actuelles</h2>
                 </div>
 
-                <span class="live-indicator">
-                    <span></span> En direct
-                </span>
+                <div class="result-actions">
+                    <span class="live-indicator">
+                        <span></span> En direct
+                    </span>
+                    <button type="button" id="favoriteButton" class="button button--ghost button--small">
+                        ☆ Ajouter aux favoris
+                    </button>
+                </div>
             </div>
 
             <div class="weather-main-card">
@@ -160,7 +167,7 @@
                     <div class="temperature-block">
                         <div class="temperature">
                             <span id="temperature">--</span>
-                            <span class="degree">°C</span>
+                            <span class="degree" id="temperatureUnit">°C</span>
                         </div>
 
                         <p id="weatherDescription">--</p>
@@ -241,13 +248,7 @@
 
     </main>
 
-    <!-- Footer -->
-    <footer class="search-footer">
-        <p>
-            © 2026 <strong>CampusWeather</strong> —
-            Votre météo, votre campus.
-        </p>
-    </footer>
+    <div id="site-footer"></div>
 
 </body>
 </html>

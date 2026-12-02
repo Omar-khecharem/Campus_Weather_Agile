@@ -1,470 +1,250 @@
+(function (global) {
+    "use strict";
 
-/* =========================================
-   CAMPUSWEATHER - CITY WEATHER SEARCH
-   API: Open-Meteo
-========================================= */
+    var state = {
+        location: null,
+        data: null
+    };
 
-const searchForm = document.getElementById("searchForm");
-const cityInput = document.getElementById("cityInput");
-const searchButton = document.getElementById("searchButton");
-const buttonText = document.getElementById("buttonText");
-const clearButton = document.getElementById("clearButton");
+    function byId(id) {
+        return document.getElementById(id);
+    }
 
-const statusDiv = document.getElementById("weatherStatus");
-const resultDiv = document.getElementById("weatherResult");
+    function showStatus(message, type) {
+        var status = byId("weatherStatus");
+        if (!status) return;
+        status.textContent = message;
+        status.className = "weather-status " + (type || "info");
+        status.hidden = false;
+    }
 
-/* =========================================
-   WEATHER CONDITIONS
-   WMO Weather interpretation codes
-========================================= */
+    function hideStatus() {
+        var status = byId("weatherStatus");
+        if (!status) return;
+        status.hidden = true;
+        status.textContent = "";
+    }
 
-function getWeatherInfo(code, isDay) {
+    function renderRecentSearches() {
+        var container = byId("recentSearches");
+        var list = byId("recentSearchesList");
+        if (!container || !list || !global.CampusWeather) return;
 
-    const conditions = {
-        0: {
-            description: "Ciel dégagé",
-            icon: isDay ? "☀️" : "🌙"
-        },
-        1: {
-            description: "Principalement dégagé",
-            icon: isDay ? "🌤️" : "🌙"
-        },
-        2: {
-            description: "Partiellement nuageux",
-            icon: "⛅"
-        },
-        3: {
-            description: "Couvert",
-            icon: "☁️"
-        },
-        45: {
-            description: "Brouillard",
-            icon: "🌫️"
-        },
-        48: {
-            description: "Brouillard givrant",
-            icon: "🌫️"
-        },
-        51: {
-            description: "Bruine légère",
-            icon: "🌦️"
-        },
-        53: {
-            description: "Bruine modérée",
-            icon: "🌦️"
-        },
-        55: {
-            description: "Bruine dense",
-            icon: "🌧️"
-        },
-        56: {
-            description: "Bruine verglaçante légère",
-            icon: "🌧️"
-        },
-        57: {
-            description: "Bruine verglaçante dense",
-            icon: "🌧️"
-        },
-        61: {
-            description: "Pluie faible",
-            icon: "🌦️"
-        },
-        63: {
-            description: "Pluie modérée",
-            icon: "🌧️"
-        },
-        65: {
-            description: "Pluie forte",
-            icon: "🌧️"
-        },
-        66: {
-            description: "Pluie verglaçante légère",
-            icon: "🌧️"
-        },
-        67: {
-            description: "Pluie verglaçante forte",
-            icon: "🌧️"
-        },
-        71: {
-            description: "Neige faible",
-            icon: "🌨️"
-        },
-        73: {
-            description: "Neige modérée",
-            icon: "❄️"
-        },
-        75: {
-            description: "Neige forte",
-            icon: "❄️"
-        },
-        77: {
-            description: "Grains de neige",
-            icon: "🌨️"
-        },
-        80: {
-            description: "Averses faibles",
-            icon: "🌦️"
-        },
-        81: {
-            description: "Averses modérées",
-            icon: "🌧️"
-        },
-        82: {
-            description: "Averses violentes",
-            icon: "⛈️"
-        },
-        85: {
-            description: "Averses de neige",
-            icon: "🌨️"
-        },
-        86: {
-            description: "Fortes averses de neige",
-            icon: "❄️"
-        },
-        95: {
-            description: "Orage",
-            icon: "⛈️"
-        },
-        96: {
-            description: "Orage avec grêle légère",
-            icon: "⛈️"
-        },
-        99: {
-            description: "Orage avec forte grêle",
-            icon: "⛈️"
+        var recent = typeof global.CampusWeather.getRecentSearches === "function"
+            ? global.CampusWeather.getRecentSearches()
+            : [];
+
+        list.innerHTML = "";
+        if (!recent.length) {
+            container.hidden = true;
+            return;
         }
-    };
 
-    return conditions[code] || {
-        description: "Conditions inconnues",
-        icon: "🌡️"
-    };
-}
-
-/* =========================================
-   STATUS MANAGEMENT
-========================================= */
-
-function showStatus(message, type = "info") {
-
-    statusDiv.textContent = message;
-    statusDiv.className = `weather-status ${type}`;
-    statusDiv.hidden = false;
-}
-
-function hideStatus() {
-
-    statusDiv.hidden = true;
-    statusDiv.textContent = "";
-}
-
-/* =========================================
-   LOADING MANAGEMENT
-========================================= */
-
-function setLoading(isLoading) {
-
-    searchButton.disabled = isLoading;
-    cityInput.disabled = isLoading;
-
-    buttonText.textContent = isLoading
-        ? "Recherche..."
-        : "Rechercher";
-
-    searchButton.setAttribute("aria-busy", String(isLoading));
-}
-
-/* =========================================
-   FORMAT HELPERS
-========================================= */
-
-function formatValue(value, decimals = 0) {
-
-    if (value === null || value === undefined || !Number.isFinite(Number(value))) {
-        return "--";
-    }
-
-    return Number(value).toFixed(decimals);
-}
-
-function getWindDirection(degrees) {
-
-    if (!Number.isFinite(Number(degrees))) {
-        return "--";
-    }
-
-    const directions = [
-        "Nord",
-        "Nord-Est",
-        "Est",
-        "Sud-Est",
-        "Sud",
-        "Sud-Ouest",
-        "Ouest",
-        "Nord-Ouest"
-    ];
-
-    const index = Math.round(Number(degrees) / 45) % 8;
-
-    return directions[index];
-}
-
-function formatDate(dateString) {
-
-    if (!dateString) {
-        return "--";
-    }
-
-    const date = new Date(dateString);
-
-    if (Number.isNaN(date.getTime())) {
-        return "--";
-    }
-
-    return new Intl.DateTimeFormat("fr-FR", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    }).format(date);
-}
-
-/* =========================================
-   CITY GEOCODING
-========================================= */
-
-async function getCityCoordinates(city) {
-
-    const url = new URL(
-        "https://geocoding-api.open-meteo.com/v1/search"
-    );
-
-    url.search = new URLSearchParams({
-        name: city,
-        count: "5",
-        language: "fr",
-        format: "json"
-    });
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-        throw new Error("Impossible de rechercher cette ville.");
-    }
-
-    const data = await response.json();
-
-    if (!data.results || data.results.length === 0) {
-        throw new Error(
-            "Ville introuvable. Vérifiez son nom et réessayez."
-        );
-    }
-
-    return data.results[0];
-}
-
-/* =========================================
-   FETCH CURRENT WEATHER
-========================================= */
-
-async function getCurrentWeather(latitude, longitude) {
-
-    const url = new URL(
-        "https://api.open-meteo.com/v1/forecast"
-    );
-
-    url.search = new URLSearchParams({
-        latitude: latitude,
-        longitude: longitude,
-        current: [
-            "temperature_2m",
-            "relative_humidity_2m",
-            "apparent_temperature",
-            "is_day",
-            "precipitation",
-            "weather_code",
-            "wind_speed_10m",
-            "wind_direction_10m"
-        ].join(","),
-        timezone: "auto"
-    });
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-        throw new Error(
-            "Impossible de récupérer les données météorologiques."
-        );
-    }
-
-    const data = await response.json();
-
-    if (!data.current) {
-        throw new Error("Les données météo sont indisponibles.");
-    }
-
-    return data;
-}
-
-/* =========================================
-   DISPLAY WEATHER
-========================================= */
-
-function displayWeather(city, weatherData) {
-
-    const current = weatherData.current;
-    const info = getWeatherInfo(
-        current.weather_code,
-        current.is_day
-    );
-
-    // Location
-    document.getElementById("cityName").textContent = city.name;
-
-    const locationDetails = [
-        city.admin1,
-        city.country
-    ].filter(Boolean);
-
-    document.getElementById("cityDetails").textContent =
-        [...new Set(locationDetails)].join(", ") || "Localisation disponible";
-
-    // Date
-    document.getElementById("weatherDate").textContent =
-        formatDate(current.time);
-
-    // Temperature
-    document.getElementById("temperature").textContent =
-        formatValue(current.temperature_2m);
-
-    document.getElementById("feelsLike").textContent =
-        `${formatValue(current.apparent_temperature)} °C`;
-
-    // Weather conditions
-    document.getElementById("weatherIcon").textContent = info.icon;
-
-    document.getElementById("weatherDescription").textContent =
-        info.description;
-
-    // Weather details
-    document.getElementById("windSpeed").textContent =
-        `${formatValue(current.wind_speed_10m)} km/h`;
-
-    document.getElementById("windDirection").textContent =
-        getWindDirection(current.wind_direction_10m);
-
-    document.getElementById("humidity").textContent =
-        `${formatValue(current.relative_humidity_2m)} %`;
-
-    document.getElementById("precipitation").textContent =
-        `${formatValue(current.precipitation, 1)} mm`;
-
-    // Display result
-    resultDiv.hidden = false;
-}
-
-/* =========================================
-   MAIN SEARCH FUNCTION
-========================================= */
-
-async function getWeather() {
-
-    const city = cityInput.value.trim();
-
-    if (!city) {
-        showStatus(
-            "Veuillez entrer le nom d'une ville avant de rechercher.",
-            "error"
-        );
-
-        cityInput.focus();
-        return;
-    }
-
-    hideStatus();
-    resultDiv.hidden = true;
-
-    setLoading(true);
-
-    showStatus(
-        "Recherche de la ville et récupération des données météo...",
-        "loading"
-    );
-
-    try {
-
-        // Step 1: Find city coordinates
-        const cityData = await getCityCoordinates(city);
-
-        // Step 2: Retrieve weather information
-        const weatherData = await getCurrentWeather(
-            cityData.latitude,
-            cityData.longitude
-        );
-
-        // Step 3: Display weather
-        displayWeather(cityData, weatherData);
-
-        hideStatus();
-
-        showStatus(
-            "Les conditions météorologiques ont été récupérées avec succès.",
-            "info"
-        );
-
-        // Scroll to result
-        resultDiv.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
+        recent.forEach(function (city) {
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "recent-search-chip";
+            chip.textContent = city;
+            chip.addEventListener("click", function () {
+                var input = byId("cityInput");
+                var clearButton = byId("clearButton");
+                if (input) {
+                    input.value = city;
+                    input.focus();
+                }
+                if (clearButton) clearButton.hidden = false;
+                searchByCity(city);
+            });
+            list.appendChild(chip);
         });
 
-    } catch (error) {
-
-        console.error("CampusWeather Error:", error);
-
-        resultDiv.hidden = true;
-
-        showStatus(
-            error.message || "Une erreur inattendue est survenue. Réessayez.",
-            "error"
-        );
-
-    } finally {
-
-        setLoading(false);
+        container.hidden = false;
     }
-}
 
-/* =========================================
-   EVENTS
-========================================= */
+    function setLoading(isLoading) {
+        var button = byId("searchButton");
+        var input = byId("cityInput");
+        var label = byId("buttonText");
+        if (button) {
+            button.disabled = isLoading;
+            button.setAttribute("aria-busy", String(isLoading));
+        }
+        if (input) input.disabled = isLoading;
+        if (label) label.textContent = isLoading ? "Recherche..." : "Rechercher";
+    }
 
-// Submit form
-searchForm.addEventListener("submit", function(event) {
+    function formatNumber(value, decimals) {
+        if (value === null || value === undefined || !Number.isFinite(Number(value))) return "--";
+        return Number(value).toFixed(decimals || 0);
+    }
 
-    event.preventDefault();
-    getWeather();
+    function updateFavoriteButton() {
+        var button = byId("favoriteButton");
+        if (!button) return;
+        if (!state.location) {
+            button.hidden = true;
+            return;
+        }
+        button.hidden = false;
+        var favorite = global.CampusWeather.isFavorite(state.location);
+        button.textContent = favorite ? "★ Retirer des favoris" : "☆ Ajouter aux favoris";
+        button.setAttribute("aria-pressed", String(favorite));
+    }
 
-});
+    function displayWeather(location, data) {
+        var current = data.current;
+        var info = global.CampusWeather.getWeatherInfo(current.weather_code, current.is_day === 1);
+        var details = [location.admin1, location.country].filter(Boolean);
 
-// Clear input
-clearButton.addEventListener("click", function() {
+        byId("cityName").textContent = location.name;
+        byId("cityDetails").textContent = Array.from(new Set(details)).join(", ") || "Localisation disponible";
+        byId("weatherDate").textContent = global.CampusWeather.formatDate(current.time, {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
 
-    cityInput.value = "";
+        byId("temperature").textContent = global.CampusTemperature.formatValue(current.temperature_2m);
+        byId("temperatureUnit").textContent = global.CampusTemperature.symbol();
+        byId("feelsLike").textContent = global.CampusTemperature.format(current.apparent_temperature);
+        byId("weatherIcon").textContent = info.icon;
+        byId("weatherDescription").textContent = info.label;
+        byId("windSpeed").textContent = Math.round(current.wind_speed_10m) + " km/h";
+        byId("windDirection").textContent = global.CampusWeather.getWindDirection(current.wind_direction_10m);
+        byId("humidity").textContent = Math.round(current.relative_humidity_2m) + " %";
+        byId("precipitation").textContent = formatNumber(current.precipitation, 1) + " mm";
 
-    clearButton.hidden = true;
+        state.location = location;
+        state.data = data;
 
-    hideStatus();
+        byId("weatherResult").hidden = false;
+        updateFavoriteButton();
+    }
 
-    resultDiv.hidden = true;
+    async function fetchAndDisplay(location) {
+        var data = await global.CampusWeather.fetchCurrent(location.latitude, location.longitude);
+        global.CampusWeather.setLastLocation(location);
+        displayWeather(location, data);
+    }
 
-    cityInput.focus();
+    async function searchByCity(city) {
+        hideStatus();
+        byId("weatherResult").hidden = true;
+        setLoading(true);
+        showStatus("Recherche de la ville et récupération des données météo...", "loading");
 
-});
+        try {
+            var location = await global.CampusWeather.geocodeCity(city);
+            await fetchAndDisplay(location);
+            if (typeof global.CampusWeather.addRecentSearch === "function") {
+                global.CampusWeather.addRecentSearch(city);
+                renderRecentSearches();
+            }
+            hideStatus();
+            showStatus("Les conditions météorologiques ont été récupérées avec succès.", "info");
+            byId("weatherResult").scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (error) {
+            byId("weatherResult").hidden = true;
+            showStatus(error.message || "Une erreur inattendue est survenue. Réessayez.", "error");
+        } finally {
+            setLoading(false);
+        }
+    }
 
-// Show / hide clear button
-cityInput.addEventListener("input", function() {
+    async function loadInitialLocation() {
+        var location = global.CampusWeather.getLastLocation();
+        if (!location) return;
+        try {
+            await fetchAndDisplay(location);
+            hideStatus();
+        } catch (error) {
+            showStatus("Météo indisponible pour le moment. Recherchez une ville.", "error");
+        }
+    }
 
-    clearButton.hidden = cityInput.value.length === 0;
+    function init() {
+        if (!global.CampusWeather || !global.CampusTemperature) return;
 
-});
+        var form = byId("searchForm");
+        var input = byId("cityInput");
+        var clearButton = byId("clearButton");
+        var favoriteButton = byId("favoriteButton");
+        var clearRecent = byId("clearRecentSearches");
+
+        if (!form || !input) return;
+
+        renderRecentSearches();
+
+        if (clearRecent) {
+            clearRecent.addEventListener("click", function () {
+                if (typeof global.CampusWeather.clearRecentSearches === "function") {
+                    global.CampusWeather.clearRecentSearches();
+                }
+                renderRecentSearches();
+            });
+        }
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var city = input.value.trim();
+            if (!city) {
+                showStatus("Veuillez entrer le nom d'une ville avant de rechercher.", "error");
+                input.focus();
+                return;
+            }
+            searchByCity(city);
+        });
+
+        if (clearButton) {
+            clearButton.addEventListener("click", function () {
+                input.value = "";
+                clearButton.hidden = true;
+                hideStatus();
+                byId("weatherResult").hidden = true;
+                state.location = null;
+                state.data = null;
+                input.focus();
+            });
+        }
+
+        input.addEventListener("input", function () {
+            if (clearButton) clearButton.hidden = input.value.length === 0;
+        });
+
+        if (favoriteButton) {
+            favoriteButton.addEventListener("click", function () {
+                if (!state.location) return;
+                if (global.CampusWeather.isFavorite(state.location)) {
+                    global.CampusWeather.removeFavorite(state.location);
+                    showStatus("Ville retirée des favoris.", "info");
+                } else {
+                    global.CampusWeather.addFavorite(state.location);
+                    showStatus("Ville ajoutée aux favoris. Retrouvez-la sur le tableau de bord.", "info");
+                }
+                updateFavoriteButton();
+            });
+        }
+
+        global.CampusTemperature.onChange(function () {
+            if (state.location && state.data) {
+                displayWeather(state.location, state.data);
+            }
+        });
+
+        var queryCity = global.CampusWeather.getQueryParam("city");
+        if (queryCity) {
+            input.value = queryCity;
+            if (clearButton) clearButton.hidden = false;
+            searchByCity(queryCity);
+        } else {
+            loadInitialLocation();
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
+})(window);
